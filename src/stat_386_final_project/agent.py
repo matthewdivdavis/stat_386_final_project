@@ -1,3 +1,4 @@
+from multiprocessing.sharedctypes import Value
 import sys
 from datetime import datetime
 
@@ -55,20 +56,18 @@ class Agent:
         # If it is, limit data to within that time period
         agentRequested = agentName.capitalize()
         if agentRequested not in _AGENT_SET:
-            print("You must enter a valid agent name!")
-            sys.exit()
+            raise ValueError("You must enter a valid agent name!")
         query = "agent == @agentRequested"
         start = ""
         end = ""
         if period is not None: 
             if len(period) != 2 or not isinstance(period[0], datetime) or not isinstance(period[1], datetime):
-                print("You must enter 2 dates for the period!")
-                sys.exit()
+                raise ValueError("You must enter two dates for the period!")
             else:
                 start = " and series_date > " + period[0]
                 end = " and series_date < " + period[1]
         agent_df = utils.agent_data.query(query + start + end)
-        _stats = _StatSummary(agent_df["kills"].sum(), agent_df["deaths"].sum(), agent_df.shape[0], agent_df["map_won"].sum())
+        self._stats = _StatSummary(agent_df["kills"].sum(), agent_df["deaths"].sum(), agent_df.shape[0], agent_df["map_won"].sum())
 
     def changes():
         # return list of agent changes as a df, including buff/nerf identificaiton, date, ability affected,
