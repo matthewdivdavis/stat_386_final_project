@@ -15,7 +15,7 @@ _AGENT_SET = {
 }
 
 
-agent_data = pd.read_csv('data/agent_data.csv')
+_agent_data = pd.read_csv('data/_agent_data.csv')
 patch_data = pd.read_csv('data/filtered_patch_notes.csv')
 
 class _StatSummary:
@@ -48,11 +48,11 @@ class Agent:
 
     stats = _StatSummary(0, 0, 0, 0)
 
-    agent_data = None
+    _agent_data = None
     
     _name = ""
 
-    change_list = None
+    _change_list = None
 
 
     def __init__(self, agentName: str):
@@ -63,8 +63,17 @@ class Agent:
         if agentRequested == "Kay/o":
             agentRequested = "Kayo"
         _name = agentRequested
-        # Set agent_data to rows involving said agent
-        self.agent_data = agent_data.query("agent == @agentRequested")
-        self.stats = _StatSummary(self.agent_data.shape[0], self.agent_data["kills"].sum(), self.agent_data["deaths"].sum(), self.agent_data["map_won"].sum())
-        # Set change_list to list of changes affecting agent 
-        self.change_list = patch_data[patch_data["agent"] == agentRequested]
+        # Set _agent_data to rows involving said agent
+        self._agent_data = _agent_data.query("agent == @agentRequested")
+        self.stats = _StatSummary(self._agent_data.shape[0], self._agent_data["kills"].sum(), self._agent_data["deaths"].sum(), self._agent_data["map_won"].sum())
+        # Set _change_list to list of changes affecting agent 
+        self._change_list = patch_data[patch_data["agent"] == agentRequested.upper()]
+
+
+    # Getter functions that allow the dfs to be accessed without ability to overwrite them. Set to other object for convienience
+
+    def getChanges(self):
+        return self._change_list
+
+    def getAgentData(self):
+        return _agent_data
