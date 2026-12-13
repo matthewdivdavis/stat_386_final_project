@@ -15,7 +15,7 @@ _AGENT_SET = {
 }
 
 
-_agent_data = pd.read_csv('data/_agent_data.csv')
+_agent_data = pd.read_csv('data/agent_data.csv')
 patch_data = pd.read_csv('data/filtered_patch_notes.csv')
 
 class _StatSummary:
@@ -48,11 +48,11 @@ class Agent:
 
     stats = _StatSummary(0, 0, 0, 0)
 
-    _agent_data = None
+    _agent_data: pd.DataFrame = None
     
     _name = ""
 
-    _change_list = None
+    _change_list: pd.DataFrame = None
 
 
     def __init__(self, agentName: str):
@@ -77,3 +77,16 @@ class Agent:
 
     def getAgentData(self):
         return _agent_data
+
+
+    def getStatsByEvent(self):
+        return self._agent_data.groupby("event_name").agg(
+            event_date_approx=pd.NamedAgg("series_date", "min"),
+            picks=pd.NamedAgg("agent", "count"),
+            totalKills=pd.NamedAgg("kills", "sum"),
+            totalDeaths=pd.NamedAgg("deaths", "sum"),
+            wins=pd.NamedAgg("map_won", "sum"),
+            avgKills=pd.NamedAgg("kills", "mean"),
+            avgDeaths=pd.NamedAgg("deaths", "mean"),
+            winrate=pd.NamedAgg("map_won", "mean")
+        ).sort_values("event_date_approx")
