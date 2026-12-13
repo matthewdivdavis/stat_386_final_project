@@ -90,3 +90,6 @@ class Agent:
             avgDeaths=pd.NamedAgg("deaths", "mean"),
             winrate=pd.NamedAgg("map_won", "mean")
         ).sort_values("event_date_approx")
+
+    def getName(self):
+        return self._name
