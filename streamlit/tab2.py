@@ -1,5 +1,5 @@
 import streamlit as st 
-from tab2_helpers import filter_tab_2
+from streamlit.tab2_helpers import filter_tab_2
 import pandas as pd
 
 def tab2_main(comp_data: pd.DataFrame): 
