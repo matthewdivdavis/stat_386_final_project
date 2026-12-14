@@ -1,0 +1,45 @@
+---
+title: "VALORANT Composition Package Documentation"
+---
+
+For this analysis, we created a package to streamline access to data. Below is the documentation for the two classes this package creates, as well as their attributes and methods.
+
+## Class: Agent
+
+### Initialization
+Agent(*agent_name*: str)
+Creates an object with all international match data filtered to the chosen agent. *agent_name* must be spelled correctly, but is case insensitive.
+
+```{python}
+from stat_386_final_project import Agent
+
+jett_agent = Agent("jett")
+```
+
+### Attributes
+#### Agent.stats
+Agent.stats returns a helper class that houses named stats based on the filter.
+Attributes:
+ - stats.picks (# of appearances)
+ - stats.avgKills (avg. kills per game)
+ - stats.avgDeaths (avg. deaths per game)
+ - stats.totalKills (total kills across all games)
+ - stats.totalDeaths (total deaths across all games)
+ - stats.KD (average kills per death)
+ - stats.wins (total number of game wins)
+ - stats.winrate (wins divided by picks)
+
+```{python}
+jett_agent.stats.winrate
+```
+
+### Methods
+#### getAgentData -> pd.DataFrame
+Returns a DataFrame where each row is a performance in a game from a player using the agent.
+```{python}
+jett_df = jett_agent.getAgentData()
+jett_df.head()
+```
+
+#### getChanges -> pd.DataFrame or None
+Returns a DataFrame of balancing changes to the agent. Returns None for no changes.
