@@ -2,44 +2,45 @@ import streamlit as st
 import pandas as pd
 
 def filter_tab_1(agent_data: pd.DataFrame):
-    st.write("Options")
+    with st.sidebar:
+        st.write("Options")
 
-    years = list(set(pd.to_datetime(agent_data['series_date'].unique()).year))
-    years.sort()
-    years = ['All'] + years
-    year = st.select_slider("Match Year", options=years, key = "select_agent_year")
+        years = list(set(pd.to_datetime(agent_data['series_date'].unique()).year))
+        years.sort()
+        years = ['All'] + years
+        year = st.select_slider("Match Year", options=years, key = "select_agent_year")
 
-    if year != "All": 
-        mask = pd.to_datetime(agent_data['series_date']).dt.year == year
-        data_year = agent_data.loc[mask, :]
-    else: 
-        data_year = agent_data.copy()
-    c1, c2 = st.columns(2)
-    with c1: 
-        team1 = get_team(data_year.copy(), "Team 1")
-    with c2: 
-        team2 = get_team(data_year.copy(), "Team 2", team1)
-    if year != "All": 
-            st.caption("*If you can't find a team name you're expecting, that may be because they did not compete in the year you have selected. Toggle the year and search again*")
-    if team1 != 'None' or team2 != 'None': 
-        st.write("Team Composition")
-        st.caption("Select agents to compare compositions")
+        if year != "All": 
+            mask = pd.to_datetime(agent_data['series_date']).dt.year == year
+            data_year = agent_data.loc[mask, :]
+        else: 
+            data_year = agent_data.copy()
         c1, c2 = st.columns(2)
         with c1: 
-            if team1 != 'None': 
-                agents1 = select_agents(team1, data_year.copy(), "Select Team 1 Agents")
-            else: 
-                agents1 = 'Any'
+            team1 = get_team(data_year.copy(), "Team 1")
         with c2: 
-            if team2 != 'Any': 
-                agents2 = select_agents(team2, data_year.copy(), "Select Team 2 Agents")
-            else: 
-                agents2 = 'Any'
-    else: 
-        agents1 = 'Any'
-        agents2 = 'Any'
+            team2 = get_team(data_year.copy(), "Team 2", team1)
+        if year != "All": 
+                st.caption("*If you can't find a team name you're expecting, that may be because they did not compete in the year you have selected. Toggle the year and search again*")
+        if team1 != 'None' or team2 != 'None': 
+            st.write("Team Composition")
+            st.caption("Select agents to compare compositions")
+            c1, c2 = st.columns(2)
+            with c1: 
+                if team1 != 'None': 
+                    agents1 = select_agents(team1, data_year.copy(), "Select Team 1 Agents")
+                else: 
+                    agents1 = 'Any'
+            with c2: 
+                if team2 != 'Any': 
+                    agents2 = select_agents(team2, data_year.copy(), "Select Team 2 Agents")
+                else: 
+                    agents2 = 'Any'
+        else: 
+            agents1 = 'Any'
+            agents2 = 'Any'
 
-    game_map = select_map(team1, team2, data_year.copy(), agents1, agents2, "Select Map")
+        game_map = select_map(team1, team2, data_year.copy(), agents1, agents2, "Select Map")
 
     return data_year, team1, team2, agents1, agents2, game_map
 
