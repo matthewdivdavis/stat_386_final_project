@@ -1,0 +1,69 @@
+agent,item,description,buff,date
+CYPHER,Spycam,Cooldown after being destroyed decreased from 60s >>> 45s.,1.0,2026-11-10 14:00:00+00:00
+CYPHER,Spycam,"Reclaim cooldown increased from 15s >>> 20s, in line with other Sentinels",0.0,2026-11-10 14:00:00+00:00
+KILLJOY,Turret,Cooldown after being destroyed decreased from 60s >>> 45s.,1.0,2026-11-10 14:00:00+00:00
+VYSE,Arc Rose,Cooldown after being destroyed decreased from 60s >>> 45s,1.0,2026-11-10 14:00:00+00:00
+CLOVE,Pick-me-up,Bonus movement speed decreased from 15% >>> 10%,0.0,2026-10-27 13:00:00+00:00
+CLOVE,Not Dead Yet,Killing Clove after they cast Not Dead Yet will now grant an ultimate point and signature refresh point to the player who killed them,0.0,2026-10-27 13:00:00+00:00
+PHOENIX,Overall we are happy with the state of Phoenix's balance. This is a small touch to address the frequency with which he is able to cast his ultimate to be more in line with other characters.,Ultimate points increased from 6 to 7.,0.0,2026-07-28 13:00:00+00:00
+ISO,Double Tap,The speed of equipping your weapon after unequipping Double Tap is now instant.,1.0,2026-07-14 13:00:00+00:00
+YORU,Gatecrash,Active Beacon Duration increased from 15s >>> 20s,1.0,2026-07-14 13:00:00+00:00
+YORU,Fakeout,"To further satisfy his deception fantasy, clones from Fakeout will now hold Yoru's last equipped weapon, instead of defaulting to his strongest weapon.",1.0,2026-07-14 13:00:00+00:00
+CYPHER,Trapwire,Reduced windup from .9s to .7s.,1.0,2026-06-23 13:00:00+00:00
+KILLJOY,Turret,Rate of fire increased by 50%,1.0,2026-06-23 13:00:00+00:00
+KILLJOY,Nanoswarm,Duration increased from 4s to 5s.,1.0,2026-06-23 13:00:00+00:00
+KILLJOY,Alarmbot,Movement speed increased by 50%.,1.0,2026-06-23 13:00:00+00:00
+VETO,Interceptor,Reclaim cooldown reduced from 30s to 20s.,1.0,2026-06-23 13:00:00+00:00
+VETO,Crosscut,Usable area increased from 24m to 30m.,1.0,2026-06-23 13:00:00+00:00
+VETO,Crosscut,Arming time after placing was reduced from 1.5s to .75s.,1.0,2026-06-23 13:00:00+00:00
+SAGE,Healing Orb,Self Heal-Over-Time has increased from 50 to 100.,1.0,2026-06-23 13:00:00+00:00
+DEADLOCK,GravNet,Cooldown reduced from 60s to 50s.,1.0,2026-06-23 13:00:00+00:00
+WAYLAY,,Saturate changed from INSTANT to EQUIP.,0.0,2026-03-31 13:00:00+00:00
+SKYE,Guiding Light,Added 60s Cooldown,0.0,2026-03-17 13:00:00+00:00
+YORU,Gatecrash,Duration beacon is active reduced 30s >> 15s,0.0,2026-03-17 13:00:00+00:00
+YORU,Blindside,Charges reduced from 2 >> 1.,0.0,2026-03-17 13:00:00+00:00
+CLOVE,Ruse,Smoke duration 14s >> 6s (when casted while dead),0.0,2026-03-17 13:00:00+00:00
+CLOVE,Meddle,Area of effect reduced 6m >> 4m,0.0,2026-03-17 13:00:00+00:00
+GEKKO,Globules,Reclaim timer increased 15s >> 20s,1.0,2026-02-17 14:00:00+00:00
+GEKKO,Mosh Pit,Is now reclaimable,1.0,2026-02-17 14:00:00+00:00
+HARBOR,Cove,Cooldown decreased 40s >> 30s,1.0,2026-02-03 14:00:00+00:00
+HARBOR,Cove,Smoke duration increased from 15s >>> 19.25s,1.0,2026-02-03 14:00:00+00:00
+HARBOR,Cove,Health increased from 500 to 680,1.0,2026-02-03 14:00:00+00:00
+HARBOR,Cove,Harbor now re-equips his gun faster after activating Cove,1.0,2026-02-03 14:00:00+00:00
+HARBOR,Storm Surge,Storm Surge now plays audio in world if enemies are hit,1.0,2026-02-03 14:00:00+00:00
+HARBOR,High Tide,Wall height increases 6m >> 8m,1.0,2026-02-03 14:00:00+00:00
+HARBOR,High Tide,Max wall length increased from 50m to 60m,1.0,2026-02-03 14:00:00+00:00
+HARBOR,Reckoning,Wave speed increased by 25%,1.0,2026-02-03 14:00:00+00:00
+HARBOR,Reckoning,Can now re-use the ultimate to stop it in place for 7s.,1.0,2026-02-03 14:00:00+00:00
+REYNA,Duration in world decreased from 4s >> 3s,*The ability description had incorrectly listed the duration at 3s while they were lasting 4s. The duration now accurately matches the description.,0.0,2026-02-03 14:00:00+00:00
+REYNA,Devour,Overheal applied by Devour is now temporary and lasts 10s,0.0,2026-02-03 14:00:00+00:00
+REYNA,Empress,Ult points increased 6 >> 7,0.0,2026-02-03 14:00:00+00:00
+CLOVE,Ruse,Ruse charges are now restricted to 1 maximum when Clove is dead,0.0,2025-11-11 14:00:00+00:00
+CLOVE,Pick Me Up,"Overheal amount, while Pick Me Up is active, has been reduced from 100 HP → 50 HP",0.0,2025-11-11 14:00:00+00:00
+WAYLAY,"Refract is faster and smoother, reducing total travel time",Minimum time in refract decreased 0.5s >>> 0.35s,1.0,2025-06-24 13:00:00+00:00
+WAYLAY,"Refract is faster and smoother, reducing total travel time",Maximum time in refract decreased 3s >>> 2s,1.0,2025-06-24 13:00:00+00:00
+WAYLAY,Refract,Unequip time decreased 1.0s >>> 0.8s,1.0,2025-06-24 13:00:00+00:00
+WAYLAY,Refract,Refract delay after reactivation decreased 0.1s >>> 0.05s,1.0,2025-06-24 13:00:00+00:00
+WAYLAY,Lightspeed,Unequip delay decreased 0.8s >>> 0.6s,1.0,2025-06-24 13:00:00+00:00
+WAYLAY,Saturate,Windup before explosion decreased 0.75s >>> 0.6s,1.0,2025-06-24 13:00:00+00:00
+WAYLAY,Saturate,Size increased 10m total size >>> 12m total size,1.0,2025-06-24 13:00:00+00:00
+REYNA,Leer,HP decreased 100 >> 80,0.0,2025-06-24 13:00:00+00:00
+NEON,,Relay Bolt Windup increased 0.8s >>> 1.0s,0.0,2025-06-24 13:00:00+00:00
+PHOENIX,,Curveball Windup increased 0.5s >>> 0.6s,0.0,2025-06-24 13:00:00+00:00
+CLOVE,Ruse,Cooldown duration increased from 30s >>> 40s,0.0,2025-03-04 14:00:00+00:00
+CLOVE,Pick Me Up,Health buff duration increased from 8s >>> 10s,1.0,2025-03-04 14:00:00+00:00
+CLOVE,Pick Me Up,Move speed duration reduced from 8s >>> 3s,0.0,2025-03-04 14:00:00+00:00
+DEADLOCK,Barrier Mesh,Changed to a non-signature ability,0.0,2025-03-04 14:00:00+00:00
+DEADLOCK,Barrier Mesh,Cost: Free >>> 400 credits,0.0,2025-03-04 14:00:00+00:00
+DEADLOCK,GravNet,Changed to a signature ability with 40s cooldown,1.0,2025-03-04 14:00:00+00:00
+DEADLOCK,GravNet,Total Size decreased from 16m >>> 13m,0.0,2025-03-04 14:00:00+00:00
+ISO,Undercut,Reduced charges from 2 >>> 1,0.0,2025-03-04 14:00:00+00:00
+ISO,Undercut,Cost increased from 200 >>> 300 credits,0.0,2025-03-04 14:00:00+00:00
+ISO,Undercut,Now applies Suppression alongside Vulnerability for the same duration (4s) on players hit.,1.0,2025-03-04 14:00:00+00:00
+ISO,Now has an Alt-Fire cast that makes the wall move at half the speed,This does not affect the duration of Contingency.,1.0,2025-03-04 14:00:00+00:00
+ISO,Double Tap,Iso now receives a Heavy Penetration tag rather than a Wall Penetration tag when the shield is broken. This means he’s slowed more upon his shield breaking.,0.0,2025-03-04 14:00:00+00:00
+TEJO,Guided Salvo,Damage decreased from 70 >>> 65,0.0,2025-03-04 14:00:00+00:00
+TEJO,Guided Salvo,Guided Salvo now does 50% damage to non-player objects.,0.0,2025-03-04 14:00:00+00:00
+SOVA,Hunter’s Fury,"Hunter’s Fury applies less drag on your controls, allowing more control over the charge’s duration.",1.0,2024-07-30 13:00:00+00:00
+REYNA,Team Deathmatch only changes:,Leer (C) cooldown increased 44s >>> 51s,0.0,2023-11-14 14:00:00+00:00
+REYNA,Team Deathmatch only changes:,Empress (X) will charge 14% slower,0.0,2023-11-14 14:00:00+00:00
