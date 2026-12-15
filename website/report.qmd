@@ -13,7 +13,7 @@ In the tactical shooter VALORANT, the characters are separated into 4 roles: Due
  ## Definition of terms
 Here is a collection of relevant terms that might be foreign to someone unfamiliar with competitve VALORANT
 * **Player**: a competitor in a match, playing the game.
-* **Agent**: The in-game character a player controls. Agents have unique names and abilities.
+* **Agent**: The in-game character a player controls. Agents have unique names and 4 abilities.
 * **Map**: In-game location, with a specific layout.
 * **Round**: A single clash between competing teams. Each team wins a round either by eliminating all the enemies or completing their objective.
 * **Game**: A set of rounds, played first to 13, win by 2. Players cannot switch map or agents during a game.
@@ -22,12 +22,28 @@ Here is a collection of relevant terms that might be foreign to someone unfamili
  
 # Data Sources and Acquisition
 
+## Source and Acquisition Method
 The source for the match stats will be the website [vlr.gg](https://www.vlr.gg). This site tracks all professional match data very carefully and is a very trustworthy source. Furthermore, we will be making use of the open-source python package [vlrdevapi](https://vlrdevapi.pages.dev/). This package turns the vlr website into a simple and intuitive API that returns match data as Python objects.
 
+However, VALORANT is a live-service game, meaning that there are frequent changes to the game, usually introducing new content for players. Sometimes this content is accompanied by **balance changes** that make certain agents stronger or weaker, relative to the other options. These changes can influence which agents a team utilizes and what strategies are considered optimal. Therefore, we scraped the [official patch notes website](https://playvalorant.com/en-us/news/tags/patch-notes/) to get a history of agent changes.
+
+
+## Ethical Considerations
 On the vlr.gg website, their terms state that crawling is prohibited. The vlrdevapi package comes with built-in rate limiting to respect the website's resources, and comes with a built error to help identify violations of the rate limiting. To be sure our project was permissable, we contacted the developer of the package via github to ask if he had received permission to do the scraping the package enable. He responded saying that small-scale projects were acceptable. Knowing this, we decided to move forward with the project. We felt that because we had a **defined scope** for the data we wanted to collect, we would be using the site fairly. We also did small, limited test runs to make sure our data collection code was working properly before deploying it to avoid having to rerun our big requests.
 
+Riot's website, the source for the game's patch notes, does not disallow scraping. Even while that was the case, we again clearly defined our scope before starting.
+
+
+## Process
 In order to obtain the data, we first retrieved a list of all events from the API. We then filtered those events to just the official international events via regex. For each event, we requested the list of matches. For each match, we requested the list of games. For each game, we obtained a game object from the API and then extracted its data.
 
+On Riot's patch notes site, we found the formatting to be unfortunately inconsistent. To solve this problem, we decided to work with Claude code to develop a scraper, given our scope, for the pages. Below is the prompt used:
+
+```{claude}
+[Matthew put prompt here]
+```
+
+## Dataset Structure and Preparation Decisions
 The API data was formed into two DataFrames. These two DataFrames have the same data at different grains. The first, agent_data, records player performances in games. Each row represent a player's results from one game, played to 13 rounds. The columns are as follows:
 - `event_id`: unique identifier created by vlr.gg for the event.
 - `event_name`: Name of the event.
@@ -55,10 +71,15 @@ The second DataFrame groups by team_name and map_id, effectively grouping a team
 - `composition_type`: The label/name of the kind of composition the team used in the game, as determined by `roles`.
 - `enemy_composition_type`: same as `composition_type`, but for the enemy team.
 
+One interesting case we ran into when defining archetypes surrounded a particular agent named Viper. In game, Viper is defined as a "Controller" type. However, her distinctive kit allows her to have a playstyle that feels closer to a Sentinel character. Pro teams often take advantage of this by choosing Viper to fill the role over a normal Sentinel character. This caused a lot of compositions to appear to be "No Sentinel", even though they had Viper on the team. We determined that this label was disingenuous, and adapted the code. Now, Viper's role acts similiarly to how Y acts as a vowel; if there's no sentinel present, Viper counts as the sentinel. Otherwise, she counts as a Controller.
 
+The scraped patch notes formed a third DataFrame. This had the following columns:
+- `agent`: the in-game character affected by the change
+- `item`: the agent's ability affected, if applicable. If none, the change affects the agent as a whole.
+- `description`: the given desciption of the change.
+- `date`: Date the changes were released, in UTC.
 
-However, VALORANT is a live-service game, meaning that there are frequent changes to the game, usually introducing new content for players. Sometimes this content is accompanied by **balance changes** that make certain agents stronger or weaker, relative to the other options. These changes can influence which agents a team utilizes and what strategies are considered optimal. Therefore, we scraped the [official patch notes website](https://playvalorant.com/en-us/news/tags/patch-notes/) to get a history of agent changes.
-
+From this, we then worked to derive whether each change was a buff (makes the character stronger) or a nerf (makes the character weaker), or neither (change not intended to change the character's power). However, it's difficult to determine the effect of a change with code in a way that would be more efficient than manual labelling. For example, the patch note saying it increased the time on an agent ability is not enough. If the active time of the ability was increased, that's a buff. However, if the cooldown of the ability was increased, that's a nerf. To solve this problem, we decided to include a call to Google's Gemini (model Hydrogen 4) to determine the buff/nerf/neither status of each change and then verify its decision. This added the `buff` column, which has a 1 to indicate a buff, and a 0 to indicate a nerf. Changes that were determined to be neither were dropped from the DataFrame.
 
 
 # Data Exploration
