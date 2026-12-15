@@ -1,5 +1,4 @@
 from .agent import Agent
-# from .compare import compareIndividual, compareTeam
 from .composition import Composition
 
 

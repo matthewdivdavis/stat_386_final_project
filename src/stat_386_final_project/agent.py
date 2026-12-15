@@ -1,6 +1,8 @@
 import numpy as np
 import pandas as pd
 
+from stat_386_final_project import utils
+
 _AGENT_SET = {
     'Astra', 'Breach', 'Brimstone', 'Chamber', 'Clove',
     'Cypher', 'Deadlock', 'Fade', 'Gekko', 'Harbor',
@@ -10,8 +12,8 @@ _AGENT_SET = {
 }
 
 
-_agent_data = pd.read_csv('data/agent_data.csv')
-patch_data = pd.read_csv('data/filtered_patch_notes.csv')
+_agent_data = utils.agent_data
+patch_data = utils.patch_data
 
 class _StatSummary:
 

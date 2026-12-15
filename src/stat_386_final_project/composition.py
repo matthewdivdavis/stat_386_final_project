@@ -1,8 +1,8 @@
 import pandas as pd
 
-from stat_386_final_project import Agent
+from stat_386_final_project import Agent, utils
 
-full_data = pd.read_csv('data/composition_data.csv')
+full_data = utils.comp_data
 
 class Composition:
 
