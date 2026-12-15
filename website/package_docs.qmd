@@ -52,7 +52,7 @@ Returns a DataFrame of balancing changes to the agent, one row per change. Retur
 Returns a DataFrame where the agent's stats are grouped by each international event, one row per event, in chronological order.
 
 ```{python}
-jett_agent.getStatsByEvent()
+jett_agent.getStatsByEvent().head()
 ```
 
 ## Class: Composition
@@ -122,7 +122,7 @@ double_ini_with_jett.getType()
 Returns a DataFrame where one row is one team performance per game, filtered to the first or "friendly" team using the composition type.
 
 ```{python}
-double_ini.getCompData()
+double_ini.getCompData().head()
 ```
 
 #### getStatsByEvent() -\> pd.DataFrame
@@ -130,5 +130,5 @@ double_ini.getCompData()
 Returns a DataFrame where Composition stats are grouped by international event, one row per event.
 
 ```{python}
-double_ini_with_jett.getStatsByEvent()
+double_ini_with_jett.getStatsByEvent().head()
 ```

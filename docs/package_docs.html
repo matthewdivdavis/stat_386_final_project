@@ -139,7 +139,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="./package_docs.html" aria-current="page"> 
-<span class="menu-text">VALORANT Composition Package Documentation</span></a>
+<span class="menu-text">Package Documentation</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -200,7 +200,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 class="anchored" data-anchor-id="initialization">Initialization</h3>
 <p>Agent(<em>agent_name</em>: str)</p>
 <p>Creates an object with all international match data filtered to the chosen agent. <em>agent_name</em> must be spelled correctly, but is case insensitive.</p>
-<div id="f24c1bcf" class="cell" data-execution_count="1">
+<div id="94139fba" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> stat_386_final_project <span class="im">import</span> Agent</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>jett_agent <span class="op">=</span> Agent(<span class="st">"jett"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -211,7 +211,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="agent.stats" class="level4">
 <h4 class="anchored" data-anchor-id="agent.stats">Agent.stats</h4>
 <p>Agent.stats returns a helper class that houses named stats based on the filter. Attributes: - stats.picks (# of appearances) - stats.avgKills (avg. kills per game) - stats.avgDeaths (avg. deaths per game) - stats.totalKills (total kills across all games) - stats.totalDeaths (total deaths across all games) - stats.KD (average kills per death) - stats.wins (total number of game wins) - stats.winrate (wins divided by picks)</p>
-<div id="e3897223" class="cell" data-execution_count="2">
+<div id="65cbd3cb" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>jett_agent.stats.winrate</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="2">
 <pre><code>np.float64(0.4847250509164969)</code></pre>
@@ -228,7 +228,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="getagentdata---pd.dataframe" class="level4">
 <h4 class="anchored" data-anchor-id="getagentdata---pd.dataframe">getAgentData() -&gt; pd.DataFrame</h4>
 <p>Returns a DataFrame where each row is a performance in a game from a player using the agent.</p>
-<div id="b106391e" class="cell" data-execution_count="3">
+<div id="1aa2a0dc" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>jett_df <span class="op">=</span> jett_agent.getAgentData()</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>jett_df.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
@@ -385,8 +385,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="getstatsbyevent---pd.dataframe" class="level4">
 <h4 class="anchored" data-anchor-id="getstatsbyevent---pd.dataframe">getStatsByEvent() -&gt; pd.DataFrame</h4>
 <p>Returns a DataFrame where the agent’s stats are grouped by each international event, one row per event, in chronological order.</p>
-<div id="6fa1236c" class="cell" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>jett_agent.getStatsByEvent()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="ad0adc25" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>jett_agent.getStatsByEvent().head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="4">
 <div>
 
@@ -479,162 +479,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>12</td>
 <td>0.521739</td>
 </tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">Valorant Champions 2022</th>
-<td>2022-08-31</td>
-<td>54</td>
-<td>947.0</td>
-<td>937.0</td>
-<td>17.537037</td>
-<td>17.351852</td>
-<td>1.010672</td>
-<td>26</td>
-<td>0.481481</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">Champions Tour 2023: LOCK//IN São Paulo</th>
-<td>2023-02-13</td>
-<td>96</td>
-<td>1643.0</td>
-<td>1490.0</td>
-<td>17.114583</td>
-<td>15.520833</td>
-<td>1.102685</td>
-<td>48</td>
-<td>0.500000</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">Champions Tour 2023: Masters Tokyo</th>
-<td>2023-06-11</td>
-<td>73</td>
-<td>1286.0</td>
-<td>1173.0</td>
-<td>17.616438</td>
-<td>16.068493</td>
-<td>1.096334</td>
-<td>35</td>
-<td>0.479452</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">Valorant Champions 2023</th>
-<td>2023-08-06</td>
-<td>88</td>
-<td>1533.0</td>
-<td>1385.0</td>
-<td>17.420455</td>
-<td>15.738636</td>
-<td>1.106859</td>
-<td>43</td>
-<td>0.488636</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">Champions Tour 2024: Masters Madrid</th>
-<td>2024-03-14</td>
-<td>39</td>
-<td>651.0</td>
-<td>609.0</td>
-<td>16.692308</td>
-<td>15.615385</td>
-<td>1.068966</td>
-<td>19</td>
-<td>0.487179</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">Champions Tour 2024: Masters Shanghai</th>
-<td>2024-05-23</td>
-<td>47</td>
-<td>792.0</td>
-<td>686.0</td>
-<td>17.600000</td>
-<td>15.244444</td>
-<td>1.154519</td>
-<td>26</td>
-<td>0.553191</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">Valorant Champions 2024</th>
-<td>2024-08-01</td>
-<td>50</td>
-<td>810.0</td>
-<td>775.0</td>
-<td>16.200000</td>
-<td>15.500000</td>
-<td>1.045161</td>
-<td>25</td>
-<td>0.500000</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">Valorant Masters Bangkok 2025</th>
-<td>2025-02-20</td>
-<td>14</td>
-<td>268.0</td>
-<td>243.0</td>
-<td>19.142857</td>
-<td>17.357143</td>
-<td>1.102881</td>
-<td>3</td>
-<td>0.214286</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">Valorant Masters Toronto 2025</th>
-<td>2025-06-07</td>
-<td>23</td>
-<td>396.0</td>
-<td>348.0</td>
-<td>17.217391</td>
-<td>15.130435</td>
-<td>1.137931</td>
-<td>12</td>
-<td>0.521739</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">Valorant Champions 2025</th>
-<td>2025-09-13</td>
-<td>20</td>
-<td>364.0</td>
-<td>289.0</td>
-<td>18.200000</td>
-<td>14.450000</td>
-<td>1.259516</td>
-<td>8</td>
-<td>0.400000</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">Valorant Masters Santiago 2026</th>
-<td>2026-03-01</td>
-<td>9</td>
-<td>162.0</td>
-<td>137.0</td>
-<td>18.000000</td>
-<td>15.222222</td>
-<td>1.182482</td>
-<td>4</td>
-<td>0.444444</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">Valorant Masters London 2026</th>
-<td>2026-06-06</td>
-<td>58</td>
-<td>969.0</td>
-<td>849.0</td>
-<td>16.706897</td>
-<td>14.637931</td>
-<td>1.141343</td>
-<td>26</td>
-<td>0.448276</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">Valorant Champions 2026</th>
-<td>2026-09-24</td>
-<td>15</td>
-<td>222.0</td>
-<td>229.0</td>
-<td>14.800000</td>
-<td>15.266667</td>
-<td>0.969432</td>
-<td>6</td>
-<td>0.400000</td>
-</tr>
 </tbody>
 </table>
 
@@ -676,18 +520,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 <p>e.x. “Double Sentinel”; “No Duelist”</p>
-<div id="5aaaacbf" class="cell" data-execution_count="5">
+<div id="37873699" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> stat_386_final_project <span class="im">import</span> Composition</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>double_ini <span class="op">=</span> Composition(<span class="st">"Double Initiator"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>If the <em>agent</em> field is supplied, it may either be an agent’s name as a string or an Agent object. This will filter the data to the requested archetype with the requested agent present.</p>
-<div id="c2193690" class="cell" data-execution_count="6">
+<div id="d697207e" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>double_ini_with_jett <span class="op">=</span> Composition(<span class="st">"Double Initiator"</span>, jett_agent)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>no_duelist_with_viper <span class="op">=</span> Composition(<span class="st">"No Duelist"</span>, <span class="st">"viper"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The <em>exclude_mirror</em> parameter filters the data to only include matches where the enemy team’s archetype is different from requested archetype. This only applies to the archetype, and does not filter for specific agents.</p>
-<div id="8289c586" class="cell" data-execution_count="7">
+<div id="3a12c897" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>double_ini_nm <span class="op">=</span> Composition(<span class="st">"Double Initiator"</span>, <span class="va">None</span>, <span class="va">True</span>)</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"""</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="ss">Double Initiator Stats: Mirror Matches Included vs. Excluded</span></span>
@@ -709,7 +553,7 @@ Winrate: 0.49385245901639346 vs. 0.48598130841121495
 <section id="composition.picks-composition.wins-composition.winrate" class="level4">
 <h4 class="anchored" data-anchor-id="composition.picks-composition.wins-composition.winrate">Composition.picks, Composition.wins, Composition.winrate</h4>
 <p>Returns the number of appearances, wins, and winrate of the Composition</p>
-<div id="0b8e8bd0" class="cell" data-execution_count="8">
+<div id="a24ad9f5" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>no_duelist_with_viper.picks</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="8">
 <pre><code>0</code></pre>
@@ -722,18 +566,18 @@ Winrate: 0.49385245901639346 vs. 0.48598130841121495
 <section id="gettype---str" class="level4">
 <h4 class="anchored" data-anchor-id="gettype---str">getType() -&gt; str</h4>
 <p>Returns the string describing the Composition type of the object, with the selected agent added if present</p>
-<div id="23023d2d" class="cell" data-execution_count="9">
+<div id="34e27d9a" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>double_ini_with_jett.getType()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="9">
-<pre><code>'Double Initiator with &lt;stat_386_final_project.agent.Agent object at 0x0000020278642D20&gt;'</code></pre>
+<pre><code>'Double Initiator with &lt;stat_386_final_project.agent.Agent object at 0x000001CA8D745160&gt;'</code></pre>
 </div>
 </div>
 </section>
 <section id="getcompdata---pd.dataframe" class="level4">
 <h4 class="anchored" data-anchor-id="getcompdata---pd.dataframe">getCompData() -&gt; pd.DataFrame</h4>
 <p>Returns a DataFrame where one row is one team performance per game, filtered to the first or “friendly” team using the composition type.</p>
-<div id="1a357ed5" class="cell" data-execution_count="10">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>double_ini.getCompData()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="47231d77" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>double_ini.getCompData().head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="10">
 <div>
 
@@ -862,130 +706,9 @@ Winrate: 0.49385245901639346 vs. 0.48598130841121495
 <td>Double Initiator</td>
 <td>Double Initiator</td>
 </tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">...</th>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">2409</th>
-<td>1015</td>
-<td>Valorant Champions 2022</td>
-<td>130623</td>
-<td>95047</td>
-<td>Ascent</td>
-<td>2022-09-01</td>
-<td>ZETA DIVISION</td>
-<td>['Astra', 'Kayo', 'Jett', 'Killjoy', 'Fade']</td>
-<td>['Controller', 'Initiator', 'Duelist', 'Sentin...</td>
-<td>False</td>
-<td>False</td>
-<td>8</td>
-<td>13</td>
-<td>['Killjoy', 'Omen', 'Sova', 'Kayo', 'Jett']</td>
-<td>['Sentinel', 'Controller', 'Initiator', 'Initi...</td>
-<td>Double Initiator</td>
-<td>Double Initiator</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">2411</th>
-<td>1015</td>
-<td>Valorant Champions 2022</td>
-<td>130625</td>
-<td>95053</td>
-<td>Haven</td>
-<td>2022-09-04</td>
-<td>ZETA DIVISION</td>
-<td>['Chamber', 'Neon', 'Fade', 'Kayo', 'Omen']</td>
-<td>['Sentinel', 'Duelist', 'Initiator', 'Initiato...</td>
-<td>False</td>
-<td>True</td>
-<td>11</td>
-<td>13</td>
-<td>['Killjoy', 'Astra', 'Jett', 'Breach', 'Sova']</td>
-<td>['Sentinel', 'Controller', 'Duelist', 'Initiat...</td>
-<td>Double Initiator</td>
-<td>Double Initiator</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">2415</th>
-<td>1015</td>
-<td>Valorant Champions 2022</td>
-<td>130626</td>
-<td>95057</td>
-<td>Ascent</td>
-<td>2022-09-07</td>
-<td>ZETA DIVISION</td>
-<td>['Killjoy', 'Jett', 'Kayo', 'Astra', 'Sova']</td>
-<td>['Sentinel', 'Duelist', 'Initiator', 'Controll...</td>
-<td>False</td>
-<td>False</td>
-<td>5</td>
-<td>13</td>
-<td>['Jett', 'Omen', 'Sova', 'Killjoy', 'Kayo']</td>
-<td>['Duelist', 'Controller', 'Initiator', 'Sentin...</td>
-<td>Double Initiator</td>
-<td>Double Initiator</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">2416</th>
-<td>1188</td>
-<td>Champions Tour 2023: LOCK//IN São Paulo</td>
-<td>167364</td>
-<td>113088</td>
-<td>Ascent</td>
-<td>2023-02-22</td>
-<td>ZETA DIVISION</td>
-<td>['Jett', 'Omen', 'Killjoy', 'Kayo', 'Sova']</td>
-<td>['Duelist', 'Controller', 'Sentinel', 'Initiat...</td>
-<td>False</td>
-<td>False</td>
-<td>4</td>
-<td>13</td>
-<td>['Omen', 'Killjoy', 'Kayo', 'Jett', 'Sova']</td>
-<td>['Controller', 'Sentinel', 'Initiator', 'Dueli...</td>
-<td>Double Initiator</td>
-<td>Double Initiator</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">2417</th>
-<td>1188</td>
-<td>Champions Tour 2023: LOCK//IN São Paulo</td>
-<td>167364</td>
-<td>113089</td>
-<td>Pearl</td>
-<td>2023-02-22</td>
-<td>ZETA DIVISION</td>
-<td>['Killjoy', 'Astra', 'Kayo', 'Jett', 'Sova']</td>
-<td>['Sentinel', 'Controller', 'Initiator', 'Dueli...</td>
-<td>False</td>
-<td>False</td>
-<td>11</td>
-<td>13</td>
-<td>['Viper', 'Killjoy', 'Astra', 'Skye', 'Jett']</td>
-<td>['Controller', 'Sentinel', 'Controller', 'Init...</td>
-<td>Double Initiator</td>
-<td>Double Controller</td>
-</tr>
 </tbody>
 </table>
 
-<p>976 rows × 17 columns</p>
 </div>
 </div>
 </div>
@@ -993,8 +716,8 @@ Winrate: 0.49385245901639346 vs. 0.48598130841121495
 <section id="getstatsbyevent---pd.dataframe-1" class="level4">
 <h4 class="anchored" data-anchor-id="getstatsbyevent---pd.dataframe-1">getStatsByEvent() -&gt; pd.DataFrame</h4>
 <p>Returns a DataFrame where Composition stats are grouped by international event, one row per event.</p>
-<div id="58e98410" class="cell" data-execution_count="11">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>double_ini_with_jett.getStatsByEvent()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="78635b9c" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>double_ini_with_jett.getStatsByEvent().head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="11">
 <div>
 
@@ -1051,83 +774,6 @@ Winrate: 0.49385245901639346 vs. 0.48598130841121495
 <td>21</td>
 <td>11</td>
 <td>0.523810</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">Valorant Champions 2022</th>
-<td>2022-08-31</td>
-<td>42</td>
-<td>20</td>
-<td>0.476190</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">Champions Tour 2023: LOCK//IN São Paulo</th>
-<td>2023-02-13</td>
-<td>51</td>
-<td>21</td>
-<td>0.411765</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">Champions Tour 2023: Masters Tokyo</th>
-<td>2023-06-11</td>
-<td>37</td>
-<td>16</td>
-<td>0.432432</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">Valorant Champions 2023</th>
-<td>2023-08-06</td>
-<td>47</td>
-<td>23</td>
-<td>0.489362</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">Champions Tour 2024: Masters Madrid</th>
-<td>2024-03-14</td>
-<td>16</td>
-<td>8</td>
-<td>0.500000</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">Champions Tour 2024: Masters Shanghai</th>
-<td>2024-05-23</td>
-<td>31</td>
-<td>18</td>
-<td>0.580645</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">Valorant Champions 2024</th>
-<td>2024-08-01</td>
-<td>29</td>
-<td>13</td>
-<td>0.448276</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">Valorant Masters Bangkok 2025</th>
-<td>2025-02-20</td>
-<td>9</td>
-<td>3</td>
-<td>0.333333</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">Valorant Masters Toronto 2025</th>
-<td>2025-06-08</td>
-<td>9</td>
-<td>4</td>
-<td>0.444444</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">Valorant Champions 2025</th>
-<td>2025-09-13</td>
-<td>16</td>
-<td>6</td>
-<td>0.375000</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">Valorant Masters London 2026</th>
-<td>2026-06-06</td>
-<td>7</td>
-<td>3</td>
-<td>0.428571</td>
 </tr>
 </tbody>
 </table>
