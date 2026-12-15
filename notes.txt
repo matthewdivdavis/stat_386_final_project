@@ -1,0 +1,6 @@
+Filter options: 
+- map_name
+- event
+- role compositions
+- agent compositon 
+- 

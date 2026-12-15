@@ -2,9 +2,8 @@ import streamlit as st
 from streamlit.tab2_helpers import filter_tab_2
 import pandas as pd
 
-def tab2_main(comp_data: pd.DataFrame): 
-    # with st.expander("Filter Data"): 
-    res_dict = filter_tab_2(comp_data)
+def tab2_main(comp_data: pd.DataFrame, agent_data: pd.DataFrame): 
+    res_dict = filter_tab_2(comp_data, agent_data)
 
     st.dataframe(comp_data)
 
