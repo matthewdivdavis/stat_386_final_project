@@ -1,5 +1,5 @@
 import streamlit as st 
-from tab2_helpers import filter_tab_2, filter_year, filter_events, filter_agents, filter_teams
+from tab2_helpers import filter_tab_2, filter_year, filter_events, filter_agents, filter_teams, cool_plots
 import pandas as pd
 
 def tab2_main(comp_data: pd.DataFrame, agent_data: pd.DataFrame): 
@@ -36,9 +36,11 @@ def tab2_main(comp_data: pd.DataFrame, agent_data: pd.DataFrame):
     else: 
         grouped = group_by_all(data.copy())
 
-    cool_plots
-
     st.dataframe(grouped)
+
+    st.subheader("Plots")
+
+    cool_plots(grouped, role_comp, other_group)
 
     st.subheader("Filtered Data")
     st.dataframe(data)

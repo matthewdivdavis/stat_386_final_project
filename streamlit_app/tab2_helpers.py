@@ -1,5 +1,7 @@
 import streamlit as st 
 import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
 
 GROUP_BY_OPTIONS = ['None', 
                     'event_name', 
@@ -163,3 +165,15 @@ def filter_teams(data: pd.DataFrame, teams):
         mask = data['team_name'].str.contains("|".join(teams))
         data = data.loc[mask, :]
     return data
+
+def cool_plots(df: pd.DataFrame, comp_type, other): 
+    t1, t2, t3, t4= st.tabs(["Total Wins", "Series Won", "Total Rounds Won", "Total Rounds Lost"])
+    
+    with t1: 
+
+        fig, ax = plt.subplots(figsize=(8, 4))
+        sns.boxplot(data=df, x="total_wins", ax=ax)
+        ax.set_title("Passengers by Class")
+
+        st.pyplot(fig)
+    
