@@ -24,26 +24,38 @@ Here is a collection of relevant terms that might be foreign to someone unfamili
 
 The source for the match stats will be the website [vlr.gg](https://www.vlr.gg). This site tracks all professional match data very carefully and is a very trustworthy source. Furthermore, we will be making use of the open-source python package [vlrdevapi](https://vlrdevapi.pages.dev/). This package turns the vlr website into a simple and intuitive API that returns match data as Python objects.
 
-The API data was formed into two DataFrames. These two DataFrames have the same data at different grains. The first, agent_data, records player performances in games. Each row represent a player's results from one game, played to 13 rounds. The columns are as follows:
-- Event_id: unique identifier created by vlr.gg for the event.
-- Event_name: Name of the event.
-- series_date: day the match took place.
-- series_id: unique identifier created by vlr.gg for the match.
-- map_id: unique identifier created by vlr.gg for the game.
-- map_name: name of the in-game map played.
-- series_won: boolean indicating whether the team won the given match.
-- map_won: boolean indicating whether the team won the given game.
-- rounds_won: number of rounds won in the indicated game.
-- rounds_lost: number of rounds lost in the indicated game.
-- team_name: name of the esports team the player was representing.
-- player_id: unique identifier created by vlr.gg for the player.
-- agent: the agent the player was using.
-- acs: the in-game rating the player achieved
-- kills: the number of kills the player got in the game.
-- deaths: the number of deaths the player had in the game.
-- assists: the number of kill assists the player got in the game.
+On the vlr.gg website, their terms state that crawling is prohibited. The vlrdevapi package comes with built-in rate limiting to respect the website's resources, and comes with a built error to help identify violations of the rate limiting. To be sure our project was permissable, we contacted the developer of the package via github to ask if he had received permission to do the scraping the package enable. He responded saying that small-scale projects were acceptable. Knowing this, we decided to move forward with the project. We felt that because we had a **defined scope** for the data we wanted to collect, we would be using the site fairly. We also did small, limited test runs to make sure our data collection code was working properly before deploying it to avoid having to rerun our big requests.
 
-The second DataFrame groups by team_name and map_id, effectively grouping a team together in one game. Each row represents a team's performance in one game. Due to being team oriented, the individual 
+In order to obtain the data, we first retrieved a list of all events from the API. We then filtered those events to just the official international events via regex. For each event, we requested the list of matches. For each match, we requested the list of games. For each game, we obtained a game object from the API and then extracted its data.
+
+The API data was formed into two DataFrames. These two DataFrames have the same data at different grains. The first, agent_data, records player performances in games. Each row represent a player's results from one game, played to 13 rounds. The columns are as follows:
+- `event_id`: unique identifier created by vlr.gg for the event.
+- `event_name`: Name of the event.
+- `series_date`: day the match took place.
+- `series_id`: unique identifier created by vlr.gg for the match.
+- `map_id`: unique identifier created by vlr.gg for the game.
+- `map_name`: name of the in-game map played.
+- `series_won`: boolean indicating whether the team won the given match.
+- `map_won`: boolean indicating whether the team won the given game.
+- `rounds_won`: number of rounds won in the indicated game.
+- `rounds_lost`: number of rounds lost in the indicated game.
+- `team_name`: name of the esports team the player was representing.
+- `player_id`: unique identifier created by vlr.gg for the player.
+- `agent`: the agent the player was using.
+- `acs`: the in-game rating the player achieved
+- `kills`: the number of kills the player got in the game.
+- `deaths`: the number of deaths the player had in the game.
+- `assists`: the number of kill assists the player got in the game.
+
+The second DataFrame groups by team_name and map_id, effectively grouping a team together in one game. Each row represents a team's performance in one game. Due to being team oriented, the individual statistics of acs, kills, deaths, and assists were dropped. The following columns were also added:
+- `agents`: Replaced the `agent` column with the list of 5 agents used by the team in a game.
+- `roles`: A list of the roles of the agents in `agents`.
+- `enemy_agents`: same as `agents`, but for the enemy team.
+- `enemy_roles`: same as `roles` but for the enemy team.
+- `composition_type`: The label/name of the kind of composition the team used in the game, as determined by `roles`.
+- `enemy_composition_type`: same as `composition_type`, but for the enemy team.
+
+
 
 However, VALORANT is a live-service game, meaning that there are frequent changes to the game, usually introducing new content for players. Sometimes this content is accompanied by **balance changes** that make certain agents stronger or weaker, relative to the other options. These changes can influence which agents a team utilizes and what strategies are considered optimal. Therefore, we scraped the [official patch notes website](https://playvalorant.com/en-us/news/tags/patch-notes/) to get a history of agent changes.
 
