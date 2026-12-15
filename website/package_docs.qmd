@@ -1,0 +1,120 @@
+---
+title: "VALORANT Composition Package Documentation"
+---
+
+For this analysis, we created a package to streamline access to data. Below is the documentation for the two classes this package creates, as well as their attributes and methods.
+
+## Class: Agent
+
+### Initialization
+
+Agent(*agent_name*: str) Creates an object with all international match data filtered to the chosen agent. *agent_name* must be spelled correctly, but is case insensitive.
+
+```{python}
+from stat_386_final_project import Agent
+
+jett_agent = Agent("jett")
+```
+
+### Attributes
+
+#### Agent.stats
+
+Agent.stats returns a helper class that houses named stats based on the filter. Attributes: - stats.picks (# of appearances) - stats.avgKills (avg. kills per game) - stats.avgDeaths (avg. deaths per game) - stats.totalKills (total kills across all games) - stats.totalDeaths (total deaths across all games) - stats.KD (average kills per death) - stats.wins (total number of game wins) - stats.winrate (wins divided by picks)
+
+```{python}
+jett_agent.stats.winrate
+```
+
+### Methods
+
+#### getName -\> str
+
+Returns the name of the agent as a string.
+
+#### getAgentData -\> pd.DataFrame
+
+Returns a DataFrame where each row is a performance in a game from a player using the agent.
+
+```{python}
+jett_df = jett_agent.getAgentData()
+jett_df.head()
+```
+
+#### getChanges -\> pd.DataFrame or None
+
+Returns a DataFrame of balancing changes to the agent, one row per change. Returns None if there are no changes.
+
+#### getStatsByEvent -\> pd.DataFrame
+
+Returns a DataFrame where the agent's stats are grouped by each international event, one row per event, in chronological order.
+
+```{python}
+jett_agent.getStatsByEvent()
+```
+
+## Class: Composition
+
+Composition(*type*: str, *agent*: Agent \| str, *exclude_mirror*: bool) Creates an object with all internationmal match data where the requested composition archetype was used. Each row is a team's performance in a game.
+
+*type* is case insensitive, but must have one descriptor and one role, as shown:
+
+| Descriptor |    Role    |
+|:----------:|:----------:|
+|   Double   |  Duelist   |
+|     No     | Initiator  |
+|            | Controller |
+|            |  Sentinel  |
+
+e.x. "Double Sentinel"; "No Duelist"
+
+```{python}
+from stat_386_final_project import Composition
+
+double_ini = Composition("Double Initiator")
+```
+
+If the *agent* field is supplied, it may either be an agent's name as a string or an Agent object. This will filter the data to the requested archetype with the requested agent present.
+```{python}
+double_ini_with_jett = Composition("Double Initiator", jett_agent)
+no_duelist_with_viper = Composition("No Duelist", "viper")
+```
+
+*exclude_mirror* filters the data to only include matches where the enemy team's archetype is different from requested archetype. This only applies to the archetype, and does not filter for specific agents.
+```{python}
+double_ini_nm = Composition("Double Initiator", None, True)
+print(f"""
+Double Initiator Stats: Mirror Matches Included vs. Excluded
+Appearances: {double_ini.picks} vs. {double_ini_nm.picks}
+Wins: {double_ini.wins} vs. {double_ini_nm.wins}
+Winrate: {double_ini.winrate} vs. {double_ini_nm.winrate}
+""")
+```
+
+### Attributes
+
+#### Composition.picks, Composition.wins, Composition.winrate
+Returns the number of appearances, wins, and winrate of the Composition
+```{python}
+no_duelist_with_viper.picks
+```
+
+### Methods
+
+#### getType -> str
+Returns the string describing the Composition type of the object, with the selected agent added if present
+```{python}
+double_ini_with_jett.getType()
+```
+
+#### getCompData -> pd.DataFrame
+Returns a DataFrame where one row is one team performance per game, filtered to the first or "friendly" team using the composition type.
+```{python}
+double_ini.getCompData()
+```
+
+#### getStatsByEvent -> pd.DataFrame
+Returns a DataFrame where Composition stats are grouped by international event, one row per event.
+```{python}
+double_ini_with_jett.getStatsByEvent()
+```

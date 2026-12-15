@@ -1,0 +1,22 @@
+project:
+  type: website
+  output-dir: ../docs
+
+website:
+  title: "VALORANT Composition Analysis"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - package_docs.qmd
+
+format:
+  html:
+    theme:
+      - cosmo
+      - brand
+    css: styles.css
+    toc: true
+
+
+

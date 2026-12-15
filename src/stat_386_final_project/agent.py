@@ -57,9 +57,9 @@ class Agent:
             raise ValueError("You must enter a valid agent name!")
         if agentRequested == "Kay/o":
             agentRequested = "Kayo"
-        _name = agentRequested
+        self._name = agentRequested
         # Set _agent_data to rows involving said agent
-        self._agent_data = _agent_data.query("agent == @agentRequested")
+        self._agent_data = _agent_data[_agent_data["agent"] == agentRequested]
         self.stats = _StatSummary(self._agent_data.shape[0], self._agent_data["kills"].sum(), self._agent_data["deaths"].sum(), self._agent_data["map_won"].sum())
         # Set _change_list to list of changes affecting agent 
         self._change_list = patch_data[patch_data["agent"] == agentRequested.upper()]
@@ -68,23 +68,27 @@ class Agent:
     # Getter functions that allow the dfs to be accessed without ability to overwrite them. Set to other object for convienience
 
     def getChanges(self):
-        return self._change_list
+        return self._change_list if self._change_list.shape[0] > 0 else None
 
     def getAgentData(self):
-        return _agent_data
+        return self._agent_data
 
 
     def getStatsByEvent(self):
-        return self._agent_data.groupby("event_name").agg(
+        statsdf = self._agent_data.groupby("event_name").agg(
             event_date_approx=pd.NamedAgg("series_date", "min"),
             picks=pd.NamedAgg("agent", "count"),
             totalKills=pd.NamedAgg("kills", "sum"),
             totalDeaths=pd.NamedAgg("deaths", "sum"),
-            wins=pd.NamedAgg("map_won", "sum"),
             avgKills=pd.NamedAgg("kills", "mean"),
             avgDeaths=pd.NamedAgg("deaths", "mean"),
+            wins=pd.NamedAgg("map_won", "sum"),
             winrate=pd.NamedAgg("map_won", "mean")
         ).sort_values("event_date_approx")
+        kdSeries = statsdf["totalKills"] / statsdf["totalDeaths"]
+        statsdf.insert(6, "kd", kdSeries)
+        return statsdf
+        
 
     def getName(self):
         return self._name

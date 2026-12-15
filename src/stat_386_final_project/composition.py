@@ -14,7 +14,7 @@ class Composition:
 
     _type: str = ""
 
-    def __init__(self, comp_type: str, agent: str|Agent|None=None):
+    def __init__(self, comp_type: str, agent: str|Agent|None=None, exclude_mirror: bool=False):
         # retrieves data for the requested composition type. if agent is supplied, filters to the comp type with that agent present
         types = ["Double Initiator", "Double Controller", "Double Duelist", "Double Sentinel", "No Initiator", "No Controller", "No Duelist", "No Sentinel"]
         requestedComp = comp_type.title()
@@ -31,9 +31,13 @@ class Composition:
                 raise ValueError("The agent field must either be an agent name or Agent object.")
             mask = self._comp_data["agents"].apply(lambda agent_list: requestedAgent.getName() in agent_list)
             self._comp_data = self._comp_data[mask]
+            self._type += f" with {requestedAgent}"
+        if exclude_mirror:
+            self._comp_data = self._comp_data[self._comp_data["enemy_composition_type"] != self._type]
+            self._type += " (Non-Mirror)"
         self.picks = self._comp_data.shape[0]
         self.wins = self._comp_data["is_win"].sum()
-        self.winrate = self.wins / self.picks
+        self.winrate = self.wins / self.picks if self._comp_data.shape[0] > 0 else 0
 
 
     def getStatsByEvent(self):
@@ -45,8 +49,7 @@ class Composition:
         ).sort_values("event_date_approx")
 
     def getCompData(self) -> pd.DataFrame:
-        return self._comp_data
+        return self._comp_data if self._comp_data.shape[0] > 0 else None
 
-    def getNonMirrorStats(self):
-        non_mirror = self._comp_data[self._comp_data["enemy_composition_type"] != self._type]
-        return {"picks": non_mirror.shape[0], "wins": non_mirror["is_win"].sum(), "winrate": non_mirror["is_win"].mean()}
+    def getType(self):
+        return self._type
