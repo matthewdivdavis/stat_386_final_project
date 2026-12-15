@@ -1,6 +1,18 @@
 import streamlit as st 
 import pandas as pd
 
+GROUP_BY_OPTIONS = ['None', 
+                    'event_name', 
+                    'map_name', 
+                    'year', 
+                    'team_name', 
+                    'agents', 
+                    'is_win', 
+                    'won_series', 
+                    'rounds_won', 
+                    # 'enemy_agents', 
+                    'enemy_composition_type']
+
 def filter_tab_2(comp_data: pd.DataFrame, agent_data: pd.DataFrame) -> dict: 
     with st.sidebar: 
         st.write("Filter Options")
@@ -11,27 +23,29 @@ def filter_tab_2(comp_data: pd.DataFrame, agent_data: pd.DataFrame) -> dict:
 
         role_composition = select_composition(data_year.copy(), "Team Composition")
 
-        agents, use_or = select_agents(agent_data.copy(), year, "Optional: Select Agents (5 max)")
+        agents = select_agents(agent_data.copy(), year, "Optional: Select Agents (5 max)", "friendly")
 
-        teams = select_team(data_year.copy(), "Optional: Select Teams")
+        # teams = select_team(data_year.copy(), "Optional: Select Teams")
 
-        if st.toggle("Oponent Filters (Optional)"): 
-            op_roles = select_composition(data_year.copy(), "Optional: Opponent Composition")
-            op_agents = select_agents(agent_data.copy(), year, "Optional: Select Oppenent Agents (5 max)")
-            op_teams = select_team(data_year.copy(), "Optional: Select Opponent Teams", teams)
-        else: 
-            op_roles, op_agents, op_teams = (None, None, None)
+        # if st.toggle("Oponent Filters (Optional)", key = "opponent filter"): 
+        #     op_roles = select_composition(data_year.copy(), "Optional: Opponent Composition")
+        #     op_agents = select_agents(agent_data.copy(), year, "Optional: Select Oppenent Agents (5 max)", "ops")
+        #     op_teams = select_team(data_year.copy(), "Optional: Select Opponent Teams", teams)
+        # else: 
+        #     op_roles, op_agents, op_teams = (None, None, None)
+
+        other_group = select_group_term(data_year.copy(), "Select Grouping Term", agent_data)
 
     res = {
         "year": year, 
         "event_names": event_names, 
         "role_composition": role_composition, 
         "agents": agents, 
-        "use_or": use_or, 
-        "teams": teams, 
-        "op_role": op_roles, 
-        "op_agents": op_agents, 
-        "op_teams": op_teams
+        # "teams": teams, 
+        # "op_role": op_roles, 
+        # "op_agents": op_agents, 
+        # "op_teams": op_teams, 
+        "other_group": other_group
     }
     return res 
 
@@ -66,18 +80,17 @@ def select_composition(data_year: pd.DataFrame, label: str):
     composition = st.selectbox(label, options = comp_list)
     return composition
 
-def select_agents(agent_data: pd.DataFrame, year ,label ): 
+def select_agents(agent_data: pd.DataFrame, year ,label, k): 
     if year != 'All': 
-        mask = pd.to_datetime(agent_data['series_date']).dt.year == year
+        mask = pd.to_datetime(agent_data['date']).dt.year == year
         agents = agent_data.loc[mask, 'agent'].unique()
     else: 
         agents = agent_data['agent'].unique()
 
     agent_sel = list(st.multiselect(label, options = agents, max_selections=5))
-    use_or = st.toggle("Use `OR` Logic")
     if len(agent_sel) == 0: 
-        return 'Any', use_or
-    return agent_sel, use_or
+        return 'Any'
+    return agent_sel
 
 def select_team(data_year: pd.DataFrame, label, t = None): 
     teams = list(data_year['team_name'].sort_values().unique())
@@ -108,10 +121,45 @@ def select_map(t1: str, t2: str, data_year: pd.DataFrame, a1: list[str], a2: lis
     else: 
         return sel_map
 
-
-
 def get_team(data_year: pd.DataFrame)-> list: 
     teams = list(data_year['team_name'].sort_values().unique())
     teams = list(st.multiselect("Select Teams To View", options = teams))
     return teams
-    
+
+def select_group_term(data_year: pd.DataFrame, label: str, agent_data: pd.DataFrame)-> str: 
+    options = GROUP_BY_OPTIONS
+    group_term = st.selectbox(label=label, options=options)
+    if group_term == "None":
+        return ""
+    return group_term
+
+def filter_year(year: str|int, df: pd.DataFrame)-> pd.DataFrame: 
+    if year != 'All':
+        mask = pd.to_datetime(df['date']).dt.year == year
+        data = df.loc[mask, :]
+    else: 
+        data = df.copy()
+    return data
+
+def filter_events(data: pd.DataFrame, event_names):
+    if data is None or  data.empty: 
+        return 
+    mask = data['event_name'].str.contains("|".join(event_names))
+    data = data.loc[mask, :]
+    return data
+
+def filter_agents(data: pd.DataFrame, agents): 
+    if  data is None or data.empty: 
+        return 
+    if agents != 'Any': 
+            mask = data['agents'].str.contains("|".join(agents))
+            data = data.loc[mask, :]
+    return data
+
+def filter_teams(data: pd.DataFrame, teams): 
+    if data is None or data.empty: 
+        return 
+    if teams != 'Any': 
+        mask = data['team_name'].str.contains("|".join(teams))
+        data = data.loc[mask, :]
+    return data

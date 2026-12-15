@@ -1,5 +1,5 @@
 import streamlit as st 
-from tab2_helpers import filter_tab_2
+from tab2_helpers import filter_tab_2, filter_year, filter_events, filter_agents, filter_teams
 import pandas as pd
 
 def tab2_main(comp_data: pd.DataFrame, agent_data: pd.DataFrame): 
@@ -9,50 +9,71 @@ def tab2_main(comp_data: pd.DataFrame, agent_data: pd.DataFrame):
     event_names = res_dict['event_names']
     role_comp = res_dict['role_composition']
     agents = res_dict['agents']
-    use_or = res_dict['use_or']
-    teams = res_dict['teams']
-    op_role = res_dict['op_role']
-    op_agents = res_dict['op_agents']
-    op_teams = res_dict['op_teams']
+    # teams = res_dict['teams']
+    # op_role = res_dict['op_role']
+    # op_agents = res_dict['op_agents']
+    # op_teams = res_dict['op_teams']
+    other_group = res_dict['other_group']
+
+    comp_data['year'] = pd.to_datetime(comp_data['date']).dt.year
 
     # now what? First step is filter
     # year
-    if year != 'All':
-        mask = pd.to_datetime(comp_data['date']).dt.year == year
-        data = comp_data.loc[mask, :]
-    else: 
-        data = comp_data.copy()
+    data = filter_year(year, comp_data)
     # event names
-    mask = data['event_name'].str.contains("|".join(event_names))
-    data = data.loc[mask, :]
+    data = filter_events(data, event_names)
     # agents
-    if agents != 'Any': 
-        if not use_or:
-            mask = data['agents'].str.contains("")
-            d = data.loc[mask, :]
-            for agent in agents: 
-                mask = data['agents'].str.contains(agent)
-                d = d.loc[mask, :]
-            data = d
-        else: 
-            mask = data['agents'].str.contains("|".join(agents))
-            data = data.loc[mask, :]
+    data = filter_agents(data, agents)
     # teams
-    if teams != 'Any': 
-        mask = data['team_name'].str.contains("|".join(teams))
-        data = data.loc[mask, :]
+    # data = filter_teams(data, teams)
 
-    mask = data['composition_type'] == role_comp
-    data = data.loc[mask, :]
-    g = data.groupby('composition_type')
+    if data is None or data.empty: 
+        st.warning("There are no results. Please Change you filters.")
+        return 
 
-    match_count = g.count()['event_id'].iloc[0]
-    st.write(f"Number of matches with {role_comp} composition: {match_count}")
-    if teams == 'Any':
-        st.write(f"Teams with {role_comp} composition:")
-        st.write(f"{str(teams)}")
+    if role_comp != 'Any':
+        grouped = group_by_comp(role_comp, data.copy(), other_group)
+    else: 
+        grouped = group_by_all(data.copy())
 
+    cool_plots
+
+    st.dataframe(grouped)
 
     st.subheader("Filtered Data")
-    # st.dataframe(grouped)
     st.dataframe(data)
+
+def group_by_comp(role_comp: list|str, data: pd.DataFrame, other: str|list = ""): 
+    mask = data['composition_type'] == role_comp
+    data = data.loc[mask, :]
+    if data.empty: 
+        st.warning("There are no results. Please Change you filters.")
+        return
+    if other != "":
+        g = data.groupby(['composition_type', other])
+    else: 
+        g = data.groupby('composition_type')
+
+    grouped = g.agg(
+        total_wins = ('is_win', 'sum'), 
+        series_won = ('won_series', 'sum'), 
+        total_rounds_won = ('rounds_won', 'sum'), 
+        total_rounds_lost = ('rounds_lost', 'sum')
+    ).assign(
+        win_loss_ratio = lambda x: x['total_rounds_won'] / x['total_rounds_lost']
+    )
+    return grouped
+
+
+    
+
+def group_by_all(data: pd.DataFrame):
+    grouped = data.groupby('composition_type').agg(
+        total_wins = ('is_win', 'sum'), 
+        series_won = ('won_series', 'sum'), 
+        total_rounds_won = ('rounds_won', 'sum'), 
+        total_rounds_lost = ('rounds_lost', 'sum'),
+    ).assign(
+        win_loss_ratio=lambda x: x['total_rounds_won'] / x['total_rounds_lost']
+    ).sort_values(by = 'win_loss_ratio', ascending=False)
+    return grouped

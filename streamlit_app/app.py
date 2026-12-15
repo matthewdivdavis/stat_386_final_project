@@ -11,5 +11,3 @@ agent_data = pd.read_csv(data_folder / 'agent_data.csv')
 comp_data = pd.read_csv(data_folder / 'composition_data.csv')
 
 tab2_main(comp_data, agent_data)
-
-st.dataframe(comp_data)
