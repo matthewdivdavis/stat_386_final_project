@@ -1,0 +1,18 @@
+---
+title: "VALORANT Composition Analysis"
+---
+# Question
+In the tactical shooter VALORANT, the characters are separated into 4 roles: Duelist, Initiator, Controller, and Sentinel. These 4 roles define what kind of function they perform in a team and the agent's strengths and weaknesses. When played in a professional environment, one of the biggest things teams spend time working on is developing their **Team Composition**, or which 5 agents they choose, for the maps they will play on. We ask whether one type of composition rises above the rest across all international competition, and whether the success of these competition is influenced by certain agents.
+
+ The agent composition a professional team chooses to use revolves strongly around the 4 defined roles. Since there are only 4 roles but 5 players per team, compositions fall into one of 8 categories, which can be divided into two groups. The first group invovles having an agent in all 4 categories, and then doubling up for the 5th agent. These are referred to as "**Double**" compositions, for example "Double Initiator". The other kind are "**No**" or "-less" compositions, where one role is skipped, such as a "No Duelist" or "Sentineless".
+
+ Furthermore, it's possible that some compositions might be better depending on certain agent choices. For example, maybe a Double Duelist composition is more likely to be successful if they have the agent Raze selected.
+
+ In our analysis, we use match data from the professional VALORANT Circuit at international events, regarded as the highest level of play, to analyze the stats of composition types, as well as the influence of agents within these archetypes.
+ 
+# Data Sources and Acquisition
+
+The source for the match stats
+
+# Data Exploration
+# Answers and Next Steps
