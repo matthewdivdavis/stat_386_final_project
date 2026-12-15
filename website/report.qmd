@@ -12,7 +12,11 @@ In the tactical shooter VALORANT, the characters are separated into 4 roles: Due
  
 # Data Sources and Acquisition
 
-The source for the match stats
+The source for the match stats will be the website [vlr.gg](https://www.vlr.gg). This site tracks all professional match data very carefully and is a very trustworthy source. Furthermore, we will be making use of the open-source python package [vlrdevapi](https://vlrdevapi.pages.dev/). This package turns the vlr website into a simple and intuitive API that returns match data as Python objects. The data was 
+
+However, VALORANT is a live-service game, meaning that there are frequent changes to the game, usually introducing new content for players. Sometimes this content is accompanied by **balance changes** that make certain agents stronger or weaker, relative to the other options. These changes can influence which agents a team utilizes and what strategies are considered optimal. Therefore, we scraped the [official patch notes website](https://playvalorant.com/en-us/news/tags/patch-notes/) to get a history of agent changes.
+
+
 
 # Data Exploration
 # Answers and Next Steps
