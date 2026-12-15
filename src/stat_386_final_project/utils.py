@@ -1,5 +1,9 @@
+from pathlib import Path
+
 import pandas as pd
 
-agent_data = pd.read_csv('data/agent_data.csv')
-comp_data = pd.read_csv('data/composition_data.csv')
-patch_data = pd.read_csv('data/filtered_patch_notes.csv')
+DATA_DIR = Path(__file__).resolve().parent / "data"
+
+agent_data = pd.read_csv(DATA_DIR / 'agent_data.csv')
+comp_data = pd.read_csv(DATA_DIR / 'composition_data.csv')
+patch_data = pd.read_csv(DATA_DIR / 'filtered_patch_notes.csv')

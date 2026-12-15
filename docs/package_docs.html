@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>VALORANT Composition Package Documentation – VALORANT Composition Analysis</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">VALORANT Composition Analysis</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./report.html"> 
+<span class="menu-text">Technical Report</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./package_docs.html" aria-current="page"> 
+<span class="menu-text">VALORANT Composition Package Documentation</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#class-agent" id="toc-class-agent" class="nav-link active" data-scroll-target="#class-agent">Class: Agent</a>
+  <ul class="collapse">
+  <li><a href="#initialization" id="toc-initialization" class="nav-link" data-scroll-target="#initialization">Initialization</a></li>
+  <li><a href="#attributes" id="toc-attributes" class="nav-link" data-scroll-target="#attributes">Attributes</a></li>
+  <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods">Methods</a></li>
+  </ul></li>
+  <li><a href="#class-composition" id="toc-class-composition" class="nav-link" data-scroll-target="#class-composition">Class: Composition</a>
+  <ul class="collapse">
+  <li><a href="#attributes-1" id="toc-attributes-1" class="nav-link" data-scroll-target="#attributes-1">Attributes</a></li>
+  <li><a href="#methods-1" id="toc-methods-1" class="nav-link" data-scroll-target="#methods-1">Methods</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">VALORANT Composition Package Documentation</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>For this analysis, we created a package to streamline access to data. Below is the documentation for the two classes this package creates, as well as their attributes and methods.</p>
+<section id="class-agent" class="level2">
+<h2 class="anchored" data-anchor-id="class-agent">Class: Agent</h2>
+<section id="initialization" class="level3">
+<h3 class="anchored" data-anchor-id="initialization">Initialization</h3>
+<p>Agent(<em>agent_name</em>: str)</p>
+<p>Creates an object with all international match data filtered to the chosen agent. <em>agent_name</em> must be spelled correctly, but is case insensitive.</p>
+<div id="f1d0c3b2" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> stat_386_final_project <span class="im">import</span> Agent</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>jett_agent <span class="op">=</span> Agent(<span class="st">"jett"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="attributes" class="level3">
+<h3 class="anchored" data-anchor-id="attributes">Attributes</h3>
+<section id="agent.stats" class="level4">
+<h4 class="anchored" data-anchor-id="agent.stats">Agent.stats</h4>
+<p>Agent.stats returns a helper class that houses named stats based on the filter. Attributes: - stats.picks (# of appearances) - stats.avgKills (avg. kills per game) - stats.avgDeaths (avg. deaths per game) - stats.totalKills (total kills across all games) - stats.totalDeaths (total deaths across all games) - stats.KD (average kills per death) - stats.wins (total number of game wins) - stats.winrate (wins divided by picks)</p>
+<div id="28134150" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>jett_agent.stats.winrate</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="2">
+<pre><code>np.float64(0.4847250509164969)</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="methods" class="level3">
+<h3 class="anchored" data-anchor-id="methods">Methods</h3>
+<section id="getname---str" class="level4">
+<h4 class="anchored" data-anchor-id="getname---str">getName() -&gt; str</h4>
+<p>Returns the name of the agent as a string.</p>
+</section>
+<section id="getagentdata---pd.dataframe" class="level4">
+<h4 class="anchored" data-anchor-id="getagentdata---pd.dataframe">getAgentData() -&gt; pd.DataFrame</h4>
+<p>Returns a DataFrame where each row is a performance in a game from a player using the agent.</p>
+<div id="deb3ac5e" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>jett_df <span class="op">=</span> jett_agent.getAgentData()</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>jett_df.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="3">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Unnamed: 0</th>
+<th data-quarto-table-cell-role="th">event_id</th>
+<th data-quarto-table-cell-role="th">event_name</th>
+<th data-quarto-table-cell-role="th">series_date</th>
+<th data-quarto-table-cell-role="th">series_id</th>
+<th data-quarto-table-cell-role="th">map_id</th>
+<th data-quarto-table-cell-role="th">map_name</th>
+<th data-quarto-table-cell-role="th">series_won</th>
+<th data-quarto-table-cell-role="th">map_won</th>
+<th data-quarto-table-cell-role="th">rounds_won</th>
+<th data-quarto-table-cell-role="th">rounds_lost</th>
+<th data-quarto-table-cell-role="th">team_name</th>
+<th data-quarto-table-cell-role="th">player_name</th>
+<th data-quarto-table-cell-role="th">player_id</th>
+<th data-quarto-table-cell-role="th">agent</th>
+<th data-quarto-table-cell-role="th">acs</th>
+<th data-quarto-table-cell-role="th">kills</th>
+<th data-quarto-table-cell-role="th">deaths</th>
+<th data-quarto-table-cell-role="th">assists</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">3</th>
+<td>3</td>
+<td>2766</td>
+<td>Valorant Champions 2026</td>
+<td>2026-09-24</td>
+<td>753455</td>
+<td>283184</td>
+<td>Ascent</td>
+<td>False</td>
+<td>False</td>
+<td>4</td>
+<td>13</td>
+<td>Team Liquid</td>
+<td>GSR</td>
+<td>50813</td>
+<td>Jett</td>
+<td>162.0</td>
+<td>9.0</td>
+<td>15.0</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">99</th>
+<td>99</td>
+<td>2766</td>
+<td>Valorant Champions 2026</td>
+<td>2026-09-26</td>
+<td>753449</td>
+<td>283166</td>
+<td>Abyss</td>
+<td>True</td>
+<td>True</td>
+<td>13</td>
+<td>10</td>
+<td>Team Vitality</td>
+<td>Derke</td>
+<td>5022</td>
+<td>Jett</td>
+<td>203.0</td>
+<td>17.0</td>
+<td>17.0</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">152</th>
+<td>152</td>
+<td>2766</td>
+<td>Valorant Champions 2026</td>
+<td>2026-09-27</td>
+<td>753444</td>
+<td>283152</td>
+<td>Ascent</td>
+<td>True</td>
+<td>True</td>
+<td>13</td>
+<td>9</td>
+<td>100 Thieves</td>
+<td>Timotino</td>
+<td>29893</td>
+<td>Jett</td>
+<td>237.0</td>
+<td>17.0</td>
+<td>13.0</td>
+<td>4.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">166</th>
+<td>166</td>
+<td>2766</td>
+<td>Valorant Champions 2026</td>
+<td>2026-09-27</td>
+<td>753445</td>
+<td>283154</td>
+<td>Ascent</td>
+<td>True</td>
+<td>True</td>
+<td>13</td>
+<td>1</td>
+<td>FUT Esports</td>
+<td>s0pp</td>
+<td>39357</td>
+<td>Jett</td>
+<td>376.0</td>
+<td>20.0</td>
+<td>6.0</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">218</th>
+<td>218</td>
+<td>2766</td>
+<td>Valorant Champions 2026</td>
+<td>2026-09-29</td>
+<td>753461</td>
+<td>283202</td>
+<td>Ascent</td>
+<td>True</td>
+<td>False</td>
+<td>7</td>
+<td>13</td>
+<td>NRG</td>
+<td>keiko</td>
+<td>11494</td>
+<td>Jett</td>
+<td>178.0</td>
+<td>11.0</td>
+<td>14.0</td>
+<td>2.0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="getchanges---pd.dataframe-or-none" class="level4">
+<h4 class="anchored" data-anchor-id="getchanges---pd.dataframe-or-none">getChanges() -&gt; pd.DataFrame or None</h4>
+<p>Returns a DataFrame of balancing changes to the agent, one row per change. Returns None if there are no changes.</p>
+</section>
+<section id="getstatsbyevent---pd.dataframe" class="level4">
+<h4 class="anchored" data-anchor-id="getstatsbyevent---pd.dataframe">getStatsByEvent() -&gt; pd.DataFrame</h4>
+<p>Returns a DataFrame where the agent’s stats are grouped by each international event, one row per event, in chronological order.</p>
+<div id="97f31b81" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>jett_agent.getStatsByEvent()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="4">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">event_date_approx</th>
+<th data-quarto-table-cell-role="th">picks</th>
+<th data-quarto-table-cell-role="th">totalKills</th>
+<th data-quarto-table-cell-role="th">totalDeaths</th>
+<th data-quarto-table-cell-role="th">avgKills</th>
+<th data-quarto-table-cell-role="th">avgDeaths</th>
+<th data-quarto-table-cell-role="th">kd</th>
+<th data-quarto-table-cell-role="th">wins</th>
+<th data-quarto-table-cell-role="th">winrate</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">event_name</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Valorant Champions Tour Stage 2: Masters Reykjavík</th>
+<td>2021-05-24</td>
+<td>66</td>
+<td>1124.0</td>
+<td>1070.0</td>
+<td>17.030303</td>
+<td>16.212121</td>
+<td>1.050467</td>
+<td>33</td>
+<td>0.500000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Valorant Champions Tour Stage 3: Masters Berlin</th>
+<td>2021-09-10</td>
+<td>112</td>
+<td>1941.0</td>
+<td>1643.0</td>
+<td>17.330357</td>
+<td>14.669643</td>
+<td>1.181376</td>
+<td>56</td>
+<td>0.500000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Valorant Champions 2021</th>
+<td>2021-12-01</td>
+<td>117</td>
+<td>1980.0</td>
+<td>1783.0</td>
+<td>16.923077</td>
+<td>15.239316</td>
+<td>1.110488</td>
+<td>57</td>
+<td>0.487179</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Valorant Champions Tour Stage 1: Masters Reykjavík</th>
+<td>2022-04-10</td>
+<td>78</td>
+<td>1326.0</td>
+<td>1238.0</td>
+<td>17.000000</td>
+<td>15.871795</td>
+<td>1.071082</td>
+<td>37</td>
+<td>0.474359</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Valorant Champions Tour Stage 2: Masters Copenhagen</th>
+<td>2022-07-10</td>
+<td>23</td>
+<td>409.0</td>
+<td>346.0</td>
+<td>17.782609</td>
+<td>15.043478</td>
+<td>1.182081</td>
+<td>12</td>
+<td>0.521739</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Valorant Champions 2022</th>
+<td>2022-08-31</td>
+<td>54</td>
+<td>947.0</td>
+<td>937.0</td>
+<td>17.537037</td>
+<td>17.351852</td>
+<td>1.010672</td>
+<td>26</td>
+<td>0.481481</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Champions Tour 2023: LOCK//IN São Paulo</th>
+<td>2023-02-13</td>
+<td>96</td>
+<td>1643.0</td>
+<td>1490.0</td>
+<td>17.114583</td>
+<td>15.520833</td>
+<td>1.102685</td>
+<td>48</td>
+<td>0.500000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Champions Tour 2023: Masters Tokyo</th>
+<td>2023-06-11</td>
+<td>73</td>
+<td>1286.0</td>
+<td>1173.0</td>
+<td>17.616438</td>
+<td>16.068493</td>
+<td>1.096334</td>
+<td>35</td>
+<td>0.479452</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Valorant Champions 2023</th>
+<td>2023-08-06</td>
+<td>88</td>
+<td>1533.0</td>
+<td>1385.0</td>
+<td>17.420455</td>
+<td>15.738636</td>
+<td>1.106859</td>
+<td>43</td>
+<td>0.488636</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Champions Tour 2024: Masters Madrid</th>
+<td>2024-03-14</td>
+<td>39</td>
+<td>651.0</td>
+<td>609.0</td>
+<td>16.692308</td>
+<td>15.615385</td>
+<td>1.068966</td>
+<td>19</td>
+<td>0.487179</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Champions Tour 2024: Masters Shanghai</th>
+<td>2024-05-23</td>
+<td>47</td>
+<td>792.0</td>
+<td>686.0</td>
+<td>17.600000</td>
+<td>15.244444</td>
+<td>1.154519</td>
+<td>26</td>
+<td>0.553191</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Valorant Champions 2024</th>
+<td>2024-08-01</td>
+<td>50</td>
+<td>810.0</td>
+<td>775.0</td>
+<td>16.200000</td>
+<td>15.500000</td>
+<td>1.045161</td>
+<td>25</td>
+<td>0.500000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Valorant Masters Bangkok 2025</th>
+<td>2025-02-20</td>
+<td>14</td>
+<td>268.0</td>
+<td>243.0</td>
+<td>19.142857</td>
+<td>17.357143</td>
+<td>1.102881</td>
+<td>3</td>
+<td>0.214286</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Valorant Masters Toronto 2025</th>
+<td>2025-06-07</td>
+<td>23</td>
+<td>396.0</td>
+<td>348.0</td>
+<td>17.217391</td>
+<td>15.130435</td>
+<td>1.137931</td>
+<td>12</td>
+<td>0.521739</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Valorant Champions 2025</th>
+<td>2025-09-13</td>
+<td>20</td>
+<td>364.0</td>
+<td>289.0</td>
+<td>18.200000</td>
+<td>14.450000</td>
+<td>1.259516</td>
+<td>8</td>
+<td>0.400000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Valorant Masters Santiago 2026</th>
+<td>2026-03-01</td>
+<td>9</td>
+<td>162.0</td>
+<td>137.0</td>
+<td>18.000000</td>
+<td>15.222222</td>
+<td>1.182482</td>
+<td>4</td>
+<td>0.444444</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Valorant Masters London 2026</th>
+<td>2026-06-06</td>
+<td>58</td>
+<td>969.0</td>
+<td>849.0</td>
+<td>16.706897</td>
+<td>14.637931</td>
+<td>1.141343</td>
+<td>26</td>
+<td>0.448276</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Valorant Champions 2026</th>
+<td>2026-09-24</td>
+<td>15</td>
+<td>222.0</td>
+<td>229.0</td>
+<td>14.800000</td>
+<td>15.266667</td>
+<td>0.969432</td>
+<td>6</td>
+<td>0.400000</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="class-composition" class="level2">
+<h2 class="anchored" data-anchor-id="class-composition">Class: Composition</h2>
+<p>Composition(<em>type</em>: str, <em>agent</em>: Agent | str, <em>exclude_mirror</em>: bool)</p>
+<p>Creates an object with all internationmal match data where the requested composition archetype was used. Each row is a team’s performance in a game.</p>
+<p>The <em>type</em> parameter is case insensitive, but must have one descriptor and one role, as shown:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Descriptor</th>
+<th style="text-align: center;">Role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Double</td>
+<td style="text-align: center;">Duelist</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Initiator</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"></td>
+<td style="text-align: center;">Controller</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"></td>
+<td style="text-align: center;">Sentinel</td>
+</tr>
+</tbody>
+</table>
+<p>e.x. “Double Sentinel”; “No Duelist”</p>
+<div id="a542356d" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> stat_386_final_project <span class="im">import</span> Composition</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>double_ini <span class="op">=</span> Composition(<span class="st">"Double Initiator"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>If the <em>agent</em> field is supplied, it may either be an agent’s name as a string or an Agent object. This will filter the data to the requested archetype with the requested agent present.</p>
+<div id="6c73303c" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>double_ini_with_jett <span class="op">=</span> Composition(<span class="st">"Double Initiator"</span>, jett_agent)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>no_duelist_with_viper <span class="op">=</span> Composition(<span class="st">"No Duelist"</span>, <span class="st">"viper"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The <em>exclude_mirror</em> parameter filters the data to only include matches where the enemy team’s archetype is different from requested archetype. This only applies to the archetype, and does not filter for specific agents.</p>
+<div id="f6af22b5" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>double_ini_nm <span class="op">=</span> Composition(<span class="st">"Double Initiator"</span>, <span class="va">None</span>, <span class="va">True</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"""</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="ss">Double Initiator Stats: Mirror Matches Included vs. Excluded</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="ss">Appearances: </span><span class="sc">{</span>double_ini<span class="sc">.</span>picks<span class="sc">}</span><span class="ss"> vs. </span><span class="sc">{</span>double_ini_nm<span class="sc">.</span>picks<span class="sc">}</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="ss">Wins: </span><span class="sc">{</span>double_ini<span class="sc">.</span>wins<span class="sc">}</span><span class="ss"> vs. </span><span class="sc">{</span>double_ini_nm<span class="sc">.</span>wins<span class="sc">}</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="ss">Winrate: </span><span class="sc">{</span>double_ini<span class="sc">.</span>winrate<span class="sc">}</span><span class="ss"> vs. </span><span class="sc">{</span>double_ini_nm<span class="sc">.</span>winrate<span class="sc">}</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="ss">"""</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Double Initiator Stats: Mirror Matches Included vs. Excluded
+Appearances: 976 vs. 428
+Wins: 482 vs. 208
+Winrate: 0.49385245901639346 vs. 0.48598130841121495
+</code></pre>
+</div>
+</div>
+<section id="attributes-1" class="level3">
+<h3 class="anchored" data-anchor-id="attributes-1">Attributes</h3>
+<section id="composition.picks-composition.wins-composition.winrate" class="level4">
+<h4 class="anchored" data-anchor-id="composition.picks-composition.wins-composition.winrate">Composition.picks, Composition.wins, Composition.winrate</h4>
+<p>Returns the number of appearances, wins, and winrate of the Composition</p>
+<div id="6c6dc3b3" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>no_duelist_with_viper.picks</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="8">
+<pre><code>0</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="methods-1" class="level3">
+<h3 class="anchored" data-anchor-id="methods-1">Methods</h3>
+<section id="gettype---str" class="level4">
+<h4 class="anchored" data-anchor-id="gettype---str">getType() -&gt; str</h4>
+<p>Returns the string describing the Composition type of the object, with the selected agent added if present</p>
+<div id="aa707dda" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>double_ini_with_jett.getType()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="9">
+<pre><code>'Double Initiator with &lt;stat_386_final_project.agent.Agent object at 0x0000020889D67230&gt;'</code></pre>
+</div>
+</div>
+</section>
+<section id="getcompdata---pd.dataframe" class="level4">
+<h4 class="anchored" data-anchor-id="getcompdata---pd.dataframe">getCompData() -&gt; pd.DataFrame</h4>
+<p>Returns a DataFrame where one row is one team performance per game, filtered to the first or “friendly” team using the composition type.</p>
+<div id="84995777" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>double_ini.getCompData()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="10">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">event_id</th>
+<th data-quarto-table-cell-role="th">event_name</th>
+<th data-quarto-table-cell-role="th">series_id</th>
+<th data-quarto-table-cell-role="th">map_id</th>
+<th data-quarto-table-cell-role="th">map_name</th>
+<th data-quarto-table-cell-role="th">date</th>
+<th data-quarto-table-cell-role="th">team_name</th>
+<th data-quarto-table-cell-role="th">agents</th>
+<th data-quarto-table-cell-role="th">roles</th>
+<th data-quarto-table-cell-role="th">is_win</th>
+<th data-quarto-table-cell-role="th">won_series</th>
+<th data-quarto-table-cell-role="th">rounds_won</th>
+<th data-quarto-table-cell-role="th">rounds_lost</th>
+<th data-quarto-table-cell-role="th">enemy_agents</th>
+<th data-quarto-table-cell-role="th">enemy_roles</th>
+<th data-quarto-table-cell-role="th">composition_type</th>
+<th data-quarto-table-cell-role="th">enemy_composition_type</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>466</td>
+<td>Valorant Champions Tour Stage 3: Masters Berlin</td>
+<td>34964</td>
+<td>50243</td>
+<td>Split</td>
+<td>2021-09-12</td>
+<td>100 Thieves</td>
+<td>['Viper', 'Astra', 'Jett', 'Kayo', 'Skye']</td>
+<td>['Controller', 'Controller', 'Duelist', 'Initi...</td>
+<td>True</td>
+<td>True</td>
+<td>13</td>
+<td>10</td>
+<td>['Skye', 'Viper', 'Cypher', 'Astra', 'Jett']</td>
+<td>['Initiator', 'Controller', 'Sentinel', 'Contr...</td>
+<td>Double Initiator</td>
+<td>Double Controller</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>466</td>
+<td>Valorant Champions Tour Stage 3: Masters Berlin</td>
+<td>34973</td>
+<td>50259</td>
+<td>Ascent</td>
+<td>2021-09-17</td>
+<td>100 Thieves</td>
+<td>['Sova', 'Astra', 'Killjoy', 'Skye', 'Jett']</td>
+<td>['Initiator', 'Controller', 'Sentinel', 'Initi...</td>
+<td>False</td>
+<td>True</td>
+<td>9</td>
+<td>13</td>
+<td>['Jett', 'Sova', 'Sage', 'Killjoy', 'Astra']</td>
+<td>['Duelist', 'Initiator', 'Sentinel', 'Sentinel...</td>
+<td>Double Initiator</td>
+<td>Double Sentinel</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>466</td>
+<td>Valorant Champions Tour Stage 3: Masters Berlin</td>
+<td>34973</td>
+<td>50260</td>
+<td>Haven</td>
+<td>2021-09-17</td>
+<td>100 Thieves</td>
+<td>['Sova', 'Jett', 'Skye', 'Astra', 'Killjoy']</td>
+<td>['Initiator', 'Duelist', 'Initiator', 'Control...</td>
+<td>True</td>
+<td>True</td>
+<td>13</td>
+<td>8</td>
+<td>['Jett', 'Cypher', 'Astra', 'Skye', 'Phoenix']</td>
+<td>['Duelist', 'Sentinel', 'Controller', 'Initiat...</td>
+<td>Double Initiator</td>
+<td>Double Duelist</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">7</th>
+<td>466</td>
+<td>Valorant Champions Tour Stage 3: Masters Berlin</td>
+<td>34973</td>
+<td>50261</td>
+<td>Breeze</td>
+<td>2021-09-17</td>
+<td>100 Thieves</td>
+<td>['Jett', 'Viper', 'Reyna', 'Sova', 'Skye']</td>
+<td>['Duelist', 'Controller', 'Duelist', 'Initiato...</td>
+<td>True</td>
+<td>True</td>
+<td>14</td>
+<td>12</td>
+<td>['Jett', 'Sova', 'Skye', 'Cypher', 'Viper']</td>
+<td>['Duelist', 'Initiator', 'Initiator', 'Sentine...</td>
+<td>Double Initiator</td>
+<td>Double Initiator</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">8</th>
+<td>466</td>
+<td>Valorant Champions Tour Stage 3: Masters Berlin</td>
+<td>34978</td>
+<td>50274</td>
+<td>Haven</td>
+<td>2021-09-18</td>
+<td>100 Thieves</td>
+<td>['Astra', 'Skye', 'Killjoy', 'Jett', 'Sova']</td>
+<td>['Controller', 'Initiator', 'Sentinel', 'Dueli...</td>
+<td>False</td>
+<td>False</td>
+<td>5</td>
+<td>13</td>
+<td>['Jett', 'Skye', 'Astra', 'Sova', 'Killjoy']</td>
+<td>['Duelist', 'Initiator', 'Controller', 'Initia...</td>
+<td>Double Initiator</td>
+<td>Double Initiator</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">...</th>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2409</th>
+<td>1015</td>
+<td>Valorant Champions 2022</td>
+<td>130623</td>
+<td>95047</td>
+<td>Ascent</td>
+<td>2022-09-01</td>
+<td>ZETA DIVISION</td>
+<td>['Astra', 'Kayo', 'Jett', 'Killjoy', 'Fade']</td>
+<td>['Controller', 'Initiator', 'Duelist', 'Sentin...</td>
+<td>False</td>
+<td>False</td>
+<td>8</td>
+<td>13</td>
+<td>['Killjoy', 'Omen', 'Sova', 'Kayo', 'Jett']</td>
+<td>['Sentinel', 'Controller', 'Initiator', 'Initi...</td>
+<td>Double Initiator</td>
+<td>Double Initiator</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2411</th>
+<td>1015</td>
+<td>Valorant Champions 2022</td>
+<td>130625</td>
+<td>95053</td>
+<td>Haven</td>
+<td>2022-09-04</td>
+<td>ZETA DIVISION</td>
+<td>['Chamber', 'Neon', 'Fade', 'Kayo', 'Omen']</td>
+<td>['Sentinel', 'Duelist', 'Initiator', 'Initiato...</td>
+<td>False</td>
+<td>True</td>
+<td>11</td>
+<td>13</td>
+<td>['Killjoy', 'Astra', 'Jett', 'Breach', 'Sova']</td>
+<td>['Sentinel', 'Controller', 'Duelist', 'Initiat...</td>
+<td>Double Initiator</td>
+<td>Double Initiator</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2415</th>
+<td>1015</td>
+<td>Valorant Champions 2022</td>
+<td>130626</td>
+<td>95057</td>
+<td>Ascent</td>
+<td>2022-09-07</td>
+<td>ZETA DIVISION</td>
+<td>['Killjoy', 'Jett', 'Kayo', 'Astra', 'Sova']</td>
+<td>['Sentinel', 'Duelist', 'Initiator', 'Controll...</td>
+<td>False</td>
+<td>False</td>
+<td>5</td>
+<td>13</td>
+<td>['Jett', 'Omen', 'Sova', 'Killjoy', 'Kayo']</td>
+<td>['Duelist', 'Controller', 'Initiator', 'Sentin...</td>
+<td>Double Initiator</td>
+<td>Double Initiator</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2416</th>
+<td>1188</td>
+<td>Champions Tour 2023: LOCK//IN São Paulo</td>
+<td>167364</td>
+<td>113088</td>
+<td>Ascent</td>
+<td>2023-02-22</td>
+<td>ZETA DIVISION</td>
+<td>['Jett', 'Omen', 'Killjoy', 'Kayo', 'Sova']</td>
+<td>['Duelist', 'Controller', 'Sentinel', 'Initiat...</td>
+<td>False</td>
+<td>False</td>
+<td>4</td>
+<td>13</td>
+<td>['Omen', 'Killjoy', 'Kayo', 'Jett', 'Sova']</td>
+<td>['Controller', 'Sentinel', 'Initiator', 'Dueli...</td>
+<td>Double Initiator</td>
+<td>Double Initiator</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2417</th>
+<td>1188</td>
+<td>Champions Tour 2023: LOCK//IN São Paulo</td>
+<td>167364</td>
+<td>113089</td>
+<td>Pearl</td>
+<td>2023-02-22</td>
+<td>ZETA DIVISION</td>
+<td>['Killjoy', 'Astra', 'Kayo', 'Jett', 'Sova']</td>
+<td>['Sentinel', 'Controller', 'Initiator', 'Dueli...</td>
+<td>False</td>
+<td>False</td>
+<td>11</td>
+<td>13</td>
+<td>['Viper', 'Killjoy', 'Astra', 'Skye', 'Jett']</td>
+<td>['Controller', 'Sentinel', 'Controller', 'Init...</td>
+<td>Double Initiator</td>
+<td>Double Controller</td>
+</tr>
+</tbody>
+</table>
+
+<p>976 rows × 17 columns</p>
+</div>
+</div>
+</div>
+</section>
+<section id="getstatsbyevent---pd.dataframe-1" class="level4">
+<h4 class="anchored" data-anchor-id="getstatsbyevent---pd.dataframe-1">getStatsByEvent() -&gt; pd.DataFrame</h4>
+<p>Returns a DataFrame where Composition stats are grouped by international event, one row per event.</p>
+<div id="474d5687" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>double_ini_with_jett.getStatsByEvent()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="11">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">event_date_approx</th>
+<th data-quarto-table-cell-role="th">picks</th>
+<th data-quarto-table-cell-role="th">wins</th>
+<th data-quarto-table-cell-role="th">winrate</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">event_name</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Valorant Champions Tour Stage 2: Masters Reykjavík</th>
+<td>2021-05-24</td>
+<td>6</td>
+<td>4</td>
+<td>0.666667</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Valorant Champions Tour Stage 3: Masters Berlin</th>
+<td>2021-09-10</td>
+<td>37</td>
+<td>22</td>
+<td>0.594595</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Valorant Champions 2021</th>
+<td>2021-12-01</td>
+<td>67</td>
+<td>31</td>
+<td>0.462687</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Valorant Champions Tour Stage 1: Masters Reykjavík</th>
+<td>2022-04-10</td>
+<td>43</td>
+<td>21</td>
+<td>0.488372</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Valorant Champions Tour Stage 2: Masters Copenhagen</th>
+<td>2022-07-10</td>
+<td>21</td>
+<td>11</td>
+<td>0.523810</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Valorant Champions 2022</th>
+<td>2022-08-31</td>
+<td>42</td>
+<td>20</td>
+<td>0.476190</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Champions Tour 2023: LOCK//IN São Paulo</th>
+<td>2023-02-13</td>
+<td>51</td>
+<td>21</td>
+<td>0.411765</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Champions Tour 2023: Masters Tokyo</th>
+<td>2023-06-11</td>
+<td>37</td>
+<td>16</td>
+<td>0.432432</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Valorant Champions 2023</th>
+<td>2023-08-06</td>
+<td>47</td>
+<td>23</td>
+<td>0.489362</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Champions Tour 2024: Masters Madrid</th>
+<td>2024-03-14</td>
+<td>16</td>
+<td>8</td>
+<td>0.500000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Champions Tour 2024: Masters Shanghai</th>
+<td>2024-05-23</td>
+<td>31</td>
+<td>18</td>
+<td>0.580645</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Valorant Champions 2024</th>
+<td>2024-08-01</td>
+<td>29</td>
+<td>13</td>
+<td>0.448276</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Valorant Masters Bangkok 2025</th>
+<td>2025-02-20</td>
+<td>9</td>
+<td>3</td>
+<td>0.333333</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Valorant Masters Toronto 2025</th>
+<td>2025-06-08</td>
+<td>9</td>
+<td>4</td>
+<td>0.444444</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Valorant Champions 2025</th>
+<td>2025-09-13</td>
+<td>16</td>
+<td>6</td>
+<td>0.375000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Valorant Masters London 2026</th>
+<td>2026-06-06</td>
+<td>7</td>
+<td>3</td>
+<td>0.428571</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+
+
+</section>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
