@@ -7,12 +7,7 @@ GROUP_BY_OPTIONS = ['None',
                     'event_name', 
                     'map_name', 
                     'year', 
-                    'team_name', 
-                    'agents', 
-                    'is_win', 
                     'won_series', 
-                    'rounds_won', 
-                    # 'enemy_agents', 
                     'enemy_composition_type']
 
 def filter_tab_2(comp_data: pd.DataFrame, agent_data: pd.DataFrame) -> dict: 
@@ -84,7 +79,10 @@ def select_composition(data_year: pd.DataFrame, label: str):
 
 def select_agents(agent_data: pd.DataFrame, year ,label, k): 
     if year != 'All': 
-        mask = pd.to_datetime(agent_data['date']).dt.year == year
+        try: 
+            mask = pd.to_datetime(agent_data['date']).dt.year == year
+        except: 
+            mask = pd.to_datetime(agent_data['series_date']).dt.year == year
         agents = agent_data.loc[mask, 'agent'].unique()
     else: 
         agents = agent_data['agent'].unique()
@@ -165,15 +163,4 @@ def filter_teams(data: pd.DataFrame, teams):
         mask = data['team_name'].str.contains("|".join(teams))
         data = data.loc[mask, :]
     return data
-
-def cool_plots(df: pd.DataFrame, comp_type, other): 
-    t1, t2, t3, t4= st.tabs(["Total Wins", "Series Won", "Total Rounds Won", "Total Rounds Lost"])
-    
-    with t1: 
-
-        fig, ax = plt.subplots(figsize=(8, 4))
-        sns.boxplot(data=df, x="total_wins", ax=ax)
-        ax.set_title("Passengers by Class")
-
-        st.pyplot(fig)
     
