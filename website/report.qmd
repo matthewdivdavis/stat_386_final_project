@@ -11,6 +11,7 @@ In the tactical shooter VALORANT, the characters are separated into 4 roles: Due
  In our analysis, we use match data from the professional VALORANT Circuit at international events, regarded as the highest level of play, to analyze the stats of composition types, as well as the influence of agents within these archetypes.
 
  ## Definition of terms
+
 Here is a collection of relevant terms that might be foreign to someone unfamiliar with competitve VALORANT
 * **Player**: a competitor in a match, playing the game.
 * **Agent**: The in-game character a player controls. Agents have unique names and 4 abilities.
