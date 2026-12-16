@@ -37,7 +37,7 @@ def box_plot_comp(df: pd.DataFrame, other_g, comp_type):
             ax = ax
         )
 
-    if df[other_g].nunique() > 1: 
+    if df[other_g].nunique() > 1 or other_g == 'year': 
         ax.legend(title="Group", bbox_to_anchor=(1.02, 1), loc="upper left")
 
     ax.set_xlabel("Value")
