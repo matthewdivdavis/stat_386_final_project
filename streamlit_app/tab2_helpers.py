@@ -7,7 +7,6 @@ GROUP_BY_OPTIONS = ['None',
                     'event_name', 
                     'map_name', 
                     'year', 
-                    'won_series', 
                     'enemy_composition_type']
 
 def filter_tab_2(comp_data: pd.DataFrame, agent_data: pd.DataFrame) -> dict: 
