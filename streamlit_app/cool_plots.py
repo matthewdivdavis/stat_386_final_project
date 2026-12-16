@@ -14,7 +14,7 @@ def box_plots(df: pd.DataFrame, comp_type, other, filter_results):
 def box_plot_comp(df: pd.DataFrame, other_g, comp_type): 
     mask = df['composition_type'] == comp_type
     df = df.loc[mask, :]
-    fig, ax = plt.subplots(figsize = (6, 1+.25*df[other_g].nunique()))
+    fig, ax = plt.subplots(figsize = (4, 1+.25*df[other_g].nunique()))
     sns.boxplot(
         data = df, 
         x = "rounds_won", 
