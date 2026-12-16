@@ -3,7 +3,7 @@ import pandas as pd
 from tab2 import tab2_main
 from pathlib import Path
 
-st.set_page_config(layout="wide")
+# st.set_page_config(layout="wide")
 
 data_folder = Path('data')
 

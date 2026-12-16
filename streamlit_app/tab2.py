@@ -37,8 +37,6 @@ def tab2_main(comp_data: pd.DataFrame, agent_data: pd.DataFrame):
     st.subheader("Win Rates By Role Composition Summary")
     st.dataframe(grouped)
 
-    st.subheader("Plots")
-
     box_plots(data, role_comp, other_group, res_dict)
 
 def group_by_comp(role_comp: list|str, data: pd.DataFrame, other: str|list = ""): 
