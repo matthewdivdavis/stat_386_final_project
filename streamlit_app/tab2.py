@@ -34,6 +34,7 @@ def tab2_main(comp_data: pd.DataFrame, agent_data: pd.DataFrame):
 
     grouped.sort_values('composition_type')
 
+    st.subheader("Win Rates By Role Composition Summary")
     st.dataframe(grouped)
 
     st.subheader("Plots")
