@@ -6,10 +6,14 @@ import textwrap
 
 def box_plots(df: pd.DataFrame, comp_type, other, filter_results): 
     if comp_type == 'Any': 
-        box_plot_all_comps(df, other)
+        fig = box_plot_all_comps(df, other)
+        st.pyplot(fig)
+        plt.close(fig)
         return 
     else: 
-        box_plot_comp(df, other, comp_type)
+        fig = box_plot_comp(df, other, comp_type)
+        st.pyplot(fig)
+        plt.close(fig)
 
 def box_plot_comp(df: pd.DataFrame, other_g, comp_type): 
     mask = df['composition_type'] == comp_type
@@ -47,11 +51,10 @@ def box_plot_comp(df: pd.DataFrame, other_g, comp_type):
     ax.set_axisbelow(True)
     
     fig.tight_layout()
-    st.pyplot(fig)
-    plt.close(fig)
+    return fig 
 
 
-def box_plot_all_comps(df: pd.DataFrame, other_g: str|None): 
+def box_plot_all_comps(df: pd.DataFrame, other_g: str|None, var = "rounds_won"): 
     ops = df['composition_type'].unique()
     ops.sort()
     # comps_to_show = list(st.multiselect("Select Composition", options=ops, default=ops))
@@ -114,7 +117,7 @@ def box_plot_all_comps(df: pd.DataFrame, other_g: str|None):
         fig, ax = plt.subplots(figsize = (8, 1+ 0.5 *long['category'].nunique()))
         sns.boxplot(
             data = long, 
-            x = "rounds_won", 
+            x = var, 
             y = "category", 
             hue="category",
             orient = "h", 
@@ -125,7 +128,7 @@ def box_plot_all_comps(df: pd.DataFrame, other_g: str|None):
         fig, ax = plt.subplots(figsize=(8, 1+ 0.15 * long[other_g].nunique() * long["category"].nunique()))
         sns.boxplot(
             data=long,
-            x="rounds_won",
+            x=var,
             y=other_g,
             hue="category",
             orient="h",
@@ -134,7 +137,7 @@ def box_plot_all_comps(df: pd.DataFrame, other_g: str|None):
         )
     ax.set_xlabel("Value")
     ax.set_ylabel("")
-    ax.set_title("Number of Rounds Won")
+    ax.set_title(f"Number of {var.title()}")
     ax.grid(axis="x", linestyle="--", linewidth=0.7, alpha=0.6)
     ax.set_axisbelow(True)
     
@@ -145,6 +148,5 @@ def box_plot_all_comps(df: pd.DataFrame, other_g: str|None):
             [textwrap.fill(t.get_text(), width=15) for t in ax.get_yticklabels()]
         )
     fig.tight_layout()
-    st.pyplot(fig)
     plt.close(fig)
-
+    return fig

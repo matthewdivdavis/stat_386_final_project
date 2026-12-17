@@ -26,10 +26,45 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
-<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-search/autocomplete.umd.js"></script>
@@ -73,6 +108,9 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
 
 <link rel="stylesheet" href="styles.css">
@@ -127,8 +165,23 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#process" id="toc-process" class="nav-link" data-scroll-target="#process">Process</a></li>
   <li><a href="#dataset-structure-and-preparation-decisions" id="toc-dataset-structure-and-preparation-decisions" class="nav-link" data-scroll-target="#dataset-structure-and-preparation-decisions">Dataset Structure and Preparation Decisions</a></li>
   </ul></li>
-  <li><a href="#data-exploration" id="toc-data-exploration" class="nav-link" data-scroll-target="#data-exploration">Data Exploration</a></li>
-  <li><a href="#answers-and-next-steps" id="toc-answers-and-next-steps" class="nav-link" data-scroll-target="#answers-and-next-steps">Answers and Next Steps</a></li>
+  <li><a href="#data-exploration" id="toc-data-exploration" class="nav-link" data-scroll-target="#data-exploration">Data Exploration</a>
+  <ul class="collapse">
+  <li><a href="#loading-in-our-data" id="toc-loading-in-our-data" class="nav-link" data-scroll-target="#loading-in-our-data">Loading in our data</a></li>
+  <li><a href="#initial-exploration" id="toc-initial-exploration" class="nav-link" data-scroll-target="#initial-exploration">Initial Exploration</a>
+  <ul class="collapse">
+  <li><a href="#win-rates-when-teams-use-omen" id="toc-win-rates-when-teams-use-omen" class="nav-link" data-scroll-target="#win-rates-when-teams-use-omen">Win Rates When Teams Use Omen</a></li>
+  <li><a href="#win-rates-when-teams-use-viper" id="toc-win-rates-when-teams-use-viper" class="nav-link" data-scroll-target="#win-rates-when-teams-use-viper">Win Rates When Teams Use Viper</a></li>
+  <li><a href="#win-rates-when-teams-use-sova" id="toc-win-rates-when-teams-use-sova" class="nav-link" data-scroll-target="#win-rates-when-teams-use-sova">Win Rates When Teams Use Sova</a></li>
+  <li><a href="#win-rates-when-teams-use-jett" id="toc-win-rates-when-teams-use-jett" class="nav-link" data-scroll-target="#win-rates-when-teams-use-jett">Win Rates When Teams Use Jett</a></li>
+  <li><a href="#win-rates-when-teams-use-raze" id="toc-win-rates-when-teams-use-raze" class="nav-link" data-scroll-target="#win-rates-when-teams-use-raze">Win Rates When Teams Use Raze</a></li>
+  <li><a href="#win-rates-when-teams-use-killjoy" id="toc-win-rates-when-teams-use-killjoy" class="nav-link" data-scroll-target="#win-rates-when-teams-use-killjoy">Win Rates When Teams Use Killjoy</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#answers-and-next-steps" id="toc-answers-and-next-steps" class="nav-link" data-scroll-target="#answers-and-next-steps">Answers and Next Steps</a>
+  <ul class="collapse">
+  <li><a href="#next-steps" id="toc-next-steps" class="nav-link" data-scroll-target="#next-steps">Next Steps</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -179,7 +232,92 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="process">Process</h2>
 <p>In order to obtain the data, we first retrieved a list of all events from the API. We then filtered those events to just the official international events via regex. For each event, we requested the list of matches. For each match, we requested the list of games. For each game, we obtained a game object from the API and then extracted its data.</p>
 <p>On Riot’s patch notes site, we found the formatting to be unfortunately inconsistent. To solve this problem, we decided to work with Claude code to develop a scraper, given our scope, for the pages. Below is the prompt used:</p>
-<pre class="{claude}"><code>[Matthew put prompt here]</code></pre>
+<p><strong>Prompt</strong></p>
+<blockquote class="blockquote">
+<p>Here’s the HTML I’m dealing with and my code. Can you build a webscraper to help get patch notes on agents?</p>
+<pre><code>agents_updates = soup.find("h2", string = "AGENTS UPDATES")
+for name in agents_updates.find_next('ul'):
+    print(name)</code></pre>
+<p>When I run this, I get this:</p>
+<pre><code>&lt;li&gt;Cypher&lt;ul&gt;&lt;li&gt;Spycam&lt;ul&gt;&lt;li&gt;Cooldown after being destroyed decreased from 60s &amp;gt;&amp;gt;&amp;gt; 45s.&lt;/li&gt;&lt;li&gt;Reclaim cooldown increased from 15s &amp;gt;&amp;gt;&amp;gt; 20s, in line with other Sentinels&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;
+&lt;li&gt;Killjoy&lt;ul&gt;&lt;li&gt;Turret&lt;ul&gt;&lt;li&gt;Cooldown after being destroyed decreased from 60s &amp;gt;&amp;gt;&amp;gt; 45s.&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;
+&lt;li&gt;Vyse&lt;ul&gt;&lt;li&gt;Arc Rose&lt;ul&gt;&lt;li&gt;Cooldown after being destroyed decreased from 60s &amp;gt;&amp;gt;&amp;gt; 45s&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;</code></pre>
+<p>How can I use this?</p>
+</blockquote>
+<p><strong>AI Response</strong></p>
+<blockquote class="blockquote">
+<p>Perfect! This shows us your actual HTML structure. You have three levels of nested &lt;li&gt; elements:</p>
+<ol type="1">
+<li>Agent: Cypher, Killjoy, Vyse</li>
+<li>Item: Spycam, Turret, Arc Rose</li>
+<li>Description: The actual patch notes</li>
+</ol>
+<p>You can extract these using nested loops.</p>
+<p><strong>1. Extract into a list of dictionaries</strong></p>
+<pre><code>agents_updates = soup.find("h2", string="AGENTS UPDATES")
+data = [] 
+# Find the first UL after the heading
+main_ul = agents_updates.find_next('ul')
+# Level 1: Agents
+for agent in main_ul.find_all('li', recursive=False):
+    agent_name = agent.find(string=True, recursive=False).strip()
+    # Level 2: Agent abilities/items
+    for item in agent.find('ul', recursive=False).find_all('li', recursive=False):
+        item_name = item.find(string=True, recursive=False).strip()
+        # Level 3: Descriptions
+        for description in item.find('ul', recursive=False).find_all('li', recursive=False):
+            data.append({
+                'agent': agent_name,
+                'item': item_name,
+                'description': description.get_text(strip=True)
+            })</code></pre>
+<p><strong>2. Convert to a DataFrame</strong></p>
+<pre><code>import pandas as pd
+df = pd.DataFrame(data)print(df)</code></pre>
+<p>Expected output:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>agent</th>
+<th>item</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cypher</td>
+<td>Spycam</td>
+<td>Cooldown after being destroyed decreased from 60s &gt;&gt;&gt; 45s.</td>
+</tr>
+<tr class="even">
+<td>Cypher</td>
+<td>Spycam</td>
+<td>Reclaim cooldown increased from 15s &gt;&gt;&gt; 20s…</td>
+</tr>
+<tr class="odd">
+<td>Killjoy</td>
+<td>Turret</td>
+<td>Cooldown after being destroyed decreased from 60s &gt;&gt;&gt; 45s.</td>
+</tr>
+<tr class="even">
+<td>Vyse</td>
+<td>Arc Rose</td>
+<td>Cooldown after being destroyed decreased from 60s &gt;&gt;&gt; 45s</td>
+</tr>
+</tbody>
+</table>
+<p><strong>3. Why this works</strong></p>
+<p>The important part is recursive=False.</p>
+<pre><code>agent.find_all('li', recursive=False)</code></pre>
+<p>This only finds the immediate children of the agent’s &lt;li&gt;, rather than all the nested &lt;li&gt; elements.</p>
+<p>That lets you move down the HTML hierarchy one level at a time while keeping track of which agent and ability each description belongs to.</p>
+<p>One suggestion: If you’re scraping multiple patch sections (Agents, Maps, Weapons, etc.), you could turn this into a reusable function that accepts an &lt;h2&gt; heading and returns a DataFrame.</p>
+</blockquote>
 </section>
 <section id="dataset-structure-and-preparation-decisions" class="level2">
 <h2 class="anchored" data-anchor-id="dataset-structure-and-preparation-decisions">Dataset Structure and Preparation Decisions</h2>
@@ -192,11 +330,876 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="data-exploration" class="level1">
 <h1>Data Exploration</h1>
+<section id="loading-in-our-data" class="level2">
+<h2 class="anchored" data-anchor-id="loading-in-our-data">Loading in our data</h2>
+<p>Our main dataset consists of every individual match occurence. Some import points in each occurence are: - Event Name (event_name) - Map Name (map_name) - Date (date) - Team Name (team_name) - Agents Played (agents) - Player Roles (roles) - Rounds Won (rounds_won) - Rounds Lost (rounds_lost) - Agents Played By Opposing Team (enemy_agents) - Roles Played By Opposing Team (enemy_roles) - Team Composition (composition_type) - Opposing Team Composition (enemy_composition_type)</p>
+<div id="cc65c601" class="cell" data-execution_count="1">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>data_folder <span class="op">=</span> Path(<span class="st">'..'</span>) <span class="op">/</span> Path(<span class="st">'data'</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> pd.read_csv(data_folder <span class="op">/</span> <span class="st">'composition_data.csv'</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>data[[<span class="st">'event_name'</span>, <span class="st">'map_name'</span>, <span class="st">'date'</span>, <span class="st">'team_name'</span>, <span class="st">'agents'</span>, <span class="st">'roles'</span>, <span class="st">'rounds_won'</span>, <span class="st">'rounds_lost'</span>, <span class="st">'enemy_agents'</span>, <span class="st">'enemy_roles'</span>, <span class="st">'composition_type'</span>, <span class="st">'enemy_composition_type'</span>]].head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="1236">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">event_name</th>
+<th data-quarto-table-cell-role="th">map_name</th>
+<th data-quarto-table-cell-role="th">date</th>
+<th data-quarto-table-cell-role="th">team_name</th>
+<th data-quarto-table-cell-role="th">agents</th>
+<th data-quarto-table-cell-role="th">roles</th>
+<th data-quarto-table-cell-role="th">rounds_won</th>
+<th data-quarto-table-cell-role="th">rounds_lost</th>
+<th data-quarto-table-cell-role="th">enemy_agents</th>
+<th data-quarto-table-cell-role="th">enemy_roles</th>
+<th data-quarto-table-cell-role="th">composition_type</th>
+<th data-quarto-table-cell-role="th">enemy_composition_type</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>Valorant Champions Tour Stage 3: Masters Berlin</td>
+<td>Ascent</td>
+<td>2021-09-10</td>
+<td>100 Thieves</td>
+<td>['Kayo', 'Sova', 'Skye', 'Omen', 'Jett']</td>
+<td>['Initiator', 'Initiator', 'Initiator', 'Contr...</td>
+<td>13</td>
+<td>3</td>
+<td>['Sova', 'Astra', 'Jett', 'Breach', 'Skye']</td>
+<td>['Initiator', 'Controller', 'Duelist', 'Initia...</td>
+<td>No Sentinel</td>
+<td>No Sentinel</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>Valorant Champions Tour Stage 3: Masters Berlin</td>
+<td>Icebox</td>
+<td>2021-09-10</td>
+<td>100 Thieves</td>
+<td>['Reyna', 'Omen', 'Sova', 'Viper', 'Killjoy']</td>
+<td>['Duelist', 'Controller', 'Initiator', 'Contro...</td>
+<td>13</td>
+<td>6</td>
+<td>['Viper', 'Sova', 'Reyna', 'Sage', 'Jett']</td>
+<td>['Controller', 'Initiator', 'Duelist', 'Sentin...</td>
+<td>Double Controller</td>
+<td>Double Duelist</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>Valorant Champions Tour Stage 3: Masters Berlin</td>
+<td>Ascent</td>
+<td>2021-09-12</td>
+<td>100 Thieves</td>
+<td>['Skye', 'Omen', 'Jett', 'Sova', 'Kayo']</td>
+<td>['Initiator', 'Controller', 'Duelist', 'Initia...</td>
+<td>5</td>
+<td>13</td>
+<td>['Astra', 'Jett', 'Skye', 'Sova', 'Cypher']</td>
+<td>['Controller', 'Duelist', 'Initiator', 'Initia...</td>
+<td>No Sentinel</td>
+<td>Double Initiator</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>Valorant Champions Tour Stage 3: Masters Berlin</td>
+<td>Icebox</td>
+<td>2021-09-12</td>
+<td>100 Thieves</td>
+<td>['Reyna', 'Sova', 'Viper', 'Omen', 'Killjoy']</td>
+<td>['Duelist', 'Initiator', 'Controller', 'Contro...</td>
+<td>13</td>
+<td>11</td>
+<td>['Reyna', 'Jett', 'Viper', 'Sova', 'Sage']</td>
+<td>['Duelist', 'Duelist', 'Controller', 'Initiato...</td>
+<td>Double Controller</td>
+<td>Double Duelist</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>Valorant Champions Tour Stage 3: Masters Berlin</td>
+<td>Split</td>
+<td>2021-09-12</td>
+<td>100 Thieves</td>
+<td>['Viper', 'Astra', 'Jett', 'Kayo', 'Skye']</td>
+<td>['Controller', 'Controller', 'Duelist', 'Initi...</td>
+<td>13</td>
+<td>10</td>
+<td>['Skye', 'Viper', 'Cypher', 'Astra', 'Jett']</td>
+<td>['Initiator', 'Controller', 'Sentinel', 'Contr...</td>
+<td>Double Initiator</td>
+<td>Double Controller</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="initial-exploration" class="level2">
+<h2 class="anchored" data-anchor-id="initial-exploration">Initial Exploration</h2>
+<p>To explore how agent composition impacts win rate, we figured the easiest way to do this was to group all the data by the composition type and explore the number of wins.</p>
+<div id="8d1c6532" class="cell" data-execution_count="2">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>data.groupby(<span class="st">'composition_type'</span>).agg(</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    Total_Wins <span class="op">=</span> (<span class="st">'rounds_won'</span>, <span class="st">'sum'</span>), </span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    Total_Losses <span class="op">=</span> (<span class="st">'rounds_lost'</span>, <span class="st">'sum'</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>).assign(</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>        Win_Loss_Ratio <span class="op">=</span> <span class="kw">lambda</span> x: x[<span class="st">'Total_Wins'</span>] <span class="op">/</span> x[<span class="st">'Total_Losses'</span>]</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    ).sort_values(<span class="st">'Win_Loss_Ratio'</span>, ascending <span class="op">=</span> <span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="1237">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Total_Wins</th>
+<th data-quarto-table-cell-role="th">Total_Losses</th>
+<th data-quarto-table-cell-role="th">Win_Loss_Ratio</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">composition_type</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">No Initiator</th>
+<td>271</td>
+<td>231</td>
+<td>1.173160</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Double Controller</th>
+<td>7787</td>
+<td>7428</td>
+<td>1.048331</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Double Sentinel</th>
+<td>2432</td>
+<td>2384</td>
+<td>1.020134</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Double Initiator</th>
+<td>10302</td>
+<td>10416</td>
+<td>0.989055</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Double Duelist</th>
+<td>3735</td>
+<td>3881</td>
+<td>0.962381</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">No Sentinel</th>
+<td>916</td>
+<td>1044</td>
+<td>0.877395</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">No Duelist</th>
+<td>357</td>
+<td>416</td>
+<td>0.858173</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="0c57dc32" class="cell" data-execution_count="3">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path </span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>sys.path.insert(<span class="dv">0</span>, <span class="bu">str</span>(Path.cwd().parent))</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> streamlit_app.cool_plots <span class="im">import</span> box_plot_all_comps</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>box_plot_all_comps(data, <span class="st">""</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="1238">
+<div>
+<figure class="figure">
+<p><img src="report_files/figure-html/cell-4-output-1.png" width="765" height="422" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="76e77ea3" class="cell" data-execution_count="4">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>box_plot_all_comps(data, <span class="st">""</span>, <span class="st">"rounds_lost"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="1239">
+<div>
+<figure class="figure">
+<p><img src="report_files/figure-html/cell-5-output-1.png" width="765" height="422" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>From this we can see that No Initiator has the highest ratio of win to losses, but Double Controller has the most wins with a positive win to loss ratio.</p>
+<p>It it worth noting that Double Initiator has the most wins overall, but has more losses than wins. The composition with the worst ratio is No Duelist which has a ratio of 357:416 or 0.858:1 (wins:loss).</p>
+<p>The next thing we wanted to do was group by Agent (an agent is the personality or character the player chooses). There are lots of agents, so we decided to group by the most popular agents. But first, we had to find the most popular agents.</p>
+<div id="d8f66bbd" class="cell" data-execution_count="5">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> ast</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>agents <span class="op">=</span> data[<span class="st">'agents'</span>].<span class="bu">apply</span>(ast.literal_eval)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>counts <span class="op">=</span> agents.explode().value_counts()</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>counts <span class="op">=</span> counts.sort_values(ascending <span class="op">=</span> <span class="va">True</span>)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>plt.barh(counts.index, counts.values)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="report_files/figure-html/cell-6-output-1.png" width="619" height="411" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="ac272a3b" class="cell" data-execution_count="6">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>counts <span class="op">=</span> counts.sort_values(ascending <span class="op">=</span> <span class="va">False</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>counts.head(<span class="dv">6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="1241">
+<pre><code>agents
+Omen       1183
+Viper      1180
+Sova       1034
+Jett        982
+Raze        845
+Killjoy     739
+Name: count, dtype: int64</code></pre>
+</div>
+</div>
+<p>From this we can see the most popular agents are <strong>Omen</strong>, <strong>Viper</strong>, <strong>Sova</strong>, <strong>Jett</strong>, <strong>Raze</strong>, <strong>Killjoy</strong>. We can use agent as a filtering tool and see if teams with these agents perform better or worse (when grouping by composition)</p>
+<section id="win-rates-when-teams-use-omen" class="level3">
+<h3 class="anchored" data-anchor-id="win-rates-when-teams-use-omen">Win Rates When Teams Use Omen</h3>
+<div id="e7ddabed" class="cell" data-execution_count="7">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>mask <span class="op">=</span> data[<span class="st">'agents'</span>].<span class="bu">str</span>.contains(<span class="st">'Omen'</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>omen_data <span class="op">=</span> data.loc[mask, :]</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> omen_data.groupby(<span class="st">'composition_type'</span>).agg(</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    Total_Wins <span class="op">=</span> (<span class="st">'rounds_won'</span>, <span class="st">'sum'</span>), </span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    Total_Losses <span class="op">=</span> (<span class="st">'rounds_lost'</span>, <span class="st">'sum'</span>)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>).assign(</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>        Win_Loss_Ratio <span class="op">=</span> <span class="kw">lambda</span> x: x[<span class="st">'Total_Wins'</span>] <span class="op">/</span> x[<span class="st">'Total_Losses'</span>]</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    ).sort_values(<span class="st">'Win_Loss_Ratio'</span>, ascending <span class="op">=</span> <span class="va">False</span>)</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>g</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="1242">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Total_Wins</th>
+<th data-quarto-table-cell-role="th">Total_Losses</th>
+<th data-quarto-table-cell-role="th">Win_Loss_Ratio</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">composition_type</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">No Initiator</th>
+<td>151</td>
+<td>110</td>
+<td>1.372727</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Double Controller</th>
+<td>4327</td>
+<td>4153</td>
+<td>1.041897</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Double Sentinel</th>
+<td>1067</td>
+<td>1054</td>
+<td>1.012334</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Double Initiator</th>
+<td>4426</td>
+<td>4565</td>
+<td>0.969551</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Double Duelist</th>
+<td>1896</td>
+<td>1968</td>
+<td>0.963415</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">No Sentinel</th>
+<td>435</td>
+<td>470</td>
+<td>0.925532</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">No Duelist</th>
+<td>205</td>
+<td>238</td>
+<td>0.861345</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="4b4f6a2f" class="cell" data-execution_count="8">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="bu">max</span> <span class="op">=</span> g[<span class="st">"Win_Loss_Ratio"</span>].<span class="bu">max</span>()</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="bu">min</span> <span class="op">=</span> g[<span class="st">"Win_Loss_Ratio"</span>].<span class="bu">min</span>()</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>mean <span class="op">=</span> g[<span class="st">"Win_Loss_Ratio"</span>].mean()</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>mask <span class="op">=</span> g[<span class="st">'Win_Loss_Ratio'</span>] <span class="op">==</span> <span class="bu">max</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>comp_max <span class="op">=</span> g.loc[mask, :].index[<span class="dv">0</span>]</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>mask <span class="op">=</span> g[<span class="st">'Win_Loss_Ratio'</span>] <span class="op">==</span> <span class="bu">min</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>comp_min <span class="op">=</span> g.loc[mask, :].index[<span class="dv">0</span>]</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Best Ratio: </span><span class="sc">{</span><span class="bu">max</span><span class="sc">:.2f}</span><span class="ss"> (</span><span class="sc">{</span>comp_max<span class="sc">}</span><span class="ss">)"</span>)</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Worst Ratio: </span><span class="sc">{</span><span class="bu">min</span><span class="sc">:.2f}</span><span class="ss"> (</span><span class="sc">{</span>comp_min<span class="sc">}</span><span class="ss">)"</span>)</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Average Ratio: </span><span class="sc">{</span>mean<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Best Ratio: 1.37 (No Initiator)
+Worst Ratio: 0.86 (No Duelist)
+Average Ratio: 1.02</code></pre>
+</div>
+</div>
+</section>
+<section id="win-rates-when-teams-use-viper" class="level3">
+<h3 class="anchored" data-anchor-id="win-rates-when-teams-use-viper">Win Rates When Teams Use Viper</h3>
+<div id="c3455dd7" class="cell" data-execution_count="9">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>mask <span class="op">=</span> data[<span class="st">'agents'</span>].<span class="bu">str</span>.contains(<span class="st">'Viper'</span>)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>viper_data <span class="op">=</span> data.loc[mask, :]</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> viper_data.groupby(<span class="st">'composition_type'</span>).agg(</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    Total_Wins <span class="op">=</span> (<span class="st">'rounds_won'</span>, <span class="st">'sum'</span>), </span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>    Total_Losses <span class="op">=</span> (<span class="st">'rounds_lost'</span>, <span class="st">'sum'</span>)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>).assign(</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>        Win_Loss_Ratio <span class="op">=</span> <span class="kw">lambda</span> x: x[<span class="st">'Total_Wins'</span>] <span class="op">/</span> x[<span class="st">'Total_Losses'</span>]</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    ).sort_values(<span class="st">'Win_Loss_Ratio'</span>, ascending <span class="op">=</span> <span class="va">False</span>)</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>g</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="1244">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Total_Wins</th>
+<th data-quarto-table-cell-role="th">Total_Losses</th>
+<th data-quarto-table-cell-role="th">Win_Loss_Ratio</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">composition_type</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Double Sentinel</th>
+<td>800</td>
+<td>751</td>
+<td>1.065246</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Double Controller</th>
+<td>7625</td>
+<td>7241</td>
+<td>1.053031</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Double Initiator</th>
+<td>3886</td>
+<td>3962</td>
+<td>0.980818</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Double Duelist</th>
+<td>504</td>
+<td>528</td>
+<td>0.954545</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="ad4ba614" class="cell" data-execution_count="10">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="bu">max</span> <span class="op">=</span> g[<span class="st">"Win_Loss_Ratio"</span>].<span class="bu">max</span>()</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="bu">min</span> <span class="op">=</span> g[<span class="st">"Win_Loss_Ratio"</span>].<span class="bu">min</span>()</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>mean <span class="op">=</span> g[<span class="st">"Win_Loss_Ratio"</span>].mean()</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>mask <span class="op">=</span> g[<span class="st">'Win_Loss_Ratio'</span>] <span class="op">==</span> <span class="bu">max</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>comp_max <span class="op">=</span> g.loc[mask, :].index[<span class="dv">0</span>]</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>mask <span class="op">=</span> g[<span class="st">'Win_Loss_Ratio'</span>] <span class="op">==</span> <span class="bu">min</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>comp_min <span class="op">=</span> g.loc[mask, :].index[<span class="dv">0</span>]</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Best Ratio: </span><span class="sc">{</span><span class="bu">max</span><span class="sc">:.2f}</span><span class="ss"> (</span><span class="sc">{</span>comp_max<span class="sc">}</span><span class="ss">)"</span>)</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Worst Ratio: </span><span class="sc">{</span><span class="bu">min</span><span class="sc">:.2f}</span><span class="ss"> (</span><span class="sc">{</span>comp_min<span class="sc">}</span><span class="ss">)"</span>)</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Average Ratio: </span><span class="sc">{</span>mean<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Best Ratio: 1.07 (Double Sentinel)
+Worst Ratio: 0.95 (Double Duelist)
+Average Ratio: 1.01</code></pre>
+</div>
+</div>
+</section>
+<section id="win-rates-when-teams-use-sova" class="level3">
+<h3 class="anchored" data-anchor-id="win-rates-when-teams-use-sova">Win Rates When Teams Use Sova</h3>
+<div id="8098d622" class="cell" data-execution_count="11">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>mask <span class="op">=</span> data[<span class="st">'agents'</span>].<span class="bu">str</span>.contains(<span class="st">'Sova'</span>)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>sova_data <span class="op">=</span> data.loc[mask, :]</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>g<span class="op">=</span> sova_data.groupby(<span class="st">'composition_type'</span>).agg(</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    Total_Wins <span class="op">=</span> (<span class="st">'rounds_won'</span>, <span class="st">'sum'</span>), </span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    Total_Losses <span class="op">=</span> (<span class="st">'rounds_lost'</span>, <span class="st">'sum'</span>)</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>).assign(</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>        Win_Loss_Ratio <span class="op">=</span> <span class="kw">lambda</span> x: x[<span class="st">'Total_Wins'</span>] <span class="op">/</span> x[<span class="st">'Total_Losses'</span>]</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>    ).sort_values(<span class="st">'Win_Loss_Ratio'</span>, ascending <span class="op">=</span> <span class="va">False</span>)</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>g</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="1246">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Total_Wins</th>
+<th data-quarto-table-cell-role="th">Total_Losses</th>
+<th data-quarto-table-cell-role="th">Win_Loss_Ratio</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">composition_type</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Double Controller</th>
+<td>1463</td>
+<td>1351</td>
+<td>1.082902</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Double Sentinel</th>
+<td>1291</td>
+<td>1239</td>
+<td>1.041969</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Double Initiator</th>
+<td>5672</td>
+<td>5550</td>
+<td>1.021982</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Double Duelist</th>
+<td>2067</td>
+<td>2048</td>
+<td>1.009277</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">No Sentinel</th>
+<td>483</td>
+<td>521</td>
+<td>0.927063</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">No Duelist</th>
+<td>134</td>
+<td>152</td>
+<td>0.881579</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="9bff975e" class="cell" data-execution_count="12">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="bu">max</span> <span class="op">=</span> g[<span class="st">"Win_Loss_Ratio"</span>].<span class="bu">max</span>()</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="bu">min</span> <span class="op">=</span> g[<span class="st">"Win_Loss_Ratio"</span>].<span class="bu">min</span>()</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>mean <span class="op">=</span> g[<span class="st">"Win_Loss_Ratio"</span>].mean()</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>mask <span class="op">=</span> g[<span class="st">'Win_Loss_Ratio'</span>] <span class="op">==</span> <span class="bu">max</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>comp_max <span class="op">=</span> g.loc[mask, :].index[<span class="dv">0</span>]</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>mask <span class="op">=</span> g[<span class="st">'Win_Loss_Ratio'</span>] <span class="op">==</span> <span class="bu">min</span></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>comp_min <span class="op">=</span> g.loc[mask, :].index[<span class="dv">0</span>]</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Best Ratio: </span><span class="sc">{</span><span class="bu">max</span><span class="sc">:.2f}</span><span class="ss"> (</span><span class="sc">{</span>comp_max<span class="sc">}</span><span class="ss">)"</span>)</span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Worst Ratio: </span><span class="sc">{</span><span class="bu">min</span><span class="sc">:.2f}</span><span class="ss"> (</span><span class="sc">{</span>comp_min<span class="sc">}</span><span class="ss">)"</span>)</span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Average Ratio: </span><span class="sc">{</span>mean<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Best Ratio: 1.08 (Double Controller)
+Worst Ratio: 0.88 (No Duelist)
+Average Ratio: 0.99</code></pre>
+</div>
+</div>
+</section>
+<section id="win-rates-when-teams-use-jett" class="level3">
+<h3 class="anchored" data-anchor-id="win-rates-when-teams-use-jett">Win Rates When Teams Use Jett</h3>
+<div id="d38987e3" class="cell" data-execution_count="13">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>mask <span class="op">=</span> data[<span class="st">'agents'</span>].<span class="bu">str</span>.contains(<span class="st">'Jett'</span>)</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>jett_data <span class="op">=</span> data.loc[mask, :]</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> jett_data.groupby(<span class="st">'composition_type'</span>).agg(</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    Total_Wins <span class="op">=</span> (<span class="st">'rounds_won'</span>, <span class="st">'sum'</span>), </span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    Total_Losses <span class="op">=</span> (<span class="st">'rounds_lost'</span>, <span class="st">'sum'</span>)</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>).assign(</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>        Win_Loss_Ratio <span class="op">=</span> <span class="kw">lambda</span> x: x[<span class="st">'Total_Wins'</span>] <span class="op">/</span> x[<span class="st">'Total_Losses'</span>]</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>    ).sort_values(<span class="st">'Win_Loss_Ratio'</span>, ascending <span class="op">=</span> <span class="va">False</span>)</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>g</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="1248">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Total_Wins</th>
+<th data-quarto-table-cell-role="th">Total_Losses</th>
+<th data-quarto-table-cell-role="th">Win_Loss_Ratio</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">composition_type</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">No Initiator</th>
+<td>245</td>
+<td>211</td>
+<td>1.161137</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Double Controller</th>
+<td>2180</td>
+<td>2050</td>
+<td>1.063415</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Double Initiator</th>
+<td>4937</td>
+<td>5027</td>
+<td>0.982097</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Double Duelist</th>
+<td>1738</td>
+<td>1790</td>
+<td>0.970950</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Double Sentinel</th>
+<td>928</td>
+<td>967</td>
+<td>0.959669</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">No Sentinel</th>
+<td>407</td>
+<td>503</td>
+<td>0.809145</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="a5ad34e8" class="cell" data-execution_count="14">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="bu">max</span> <span class="op">=</span> g[<span class="st">"Win_Loss_Ratio"</span>].<span class="bu">max</span>()</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="bu">min</span> <span class="op">=</span> g[<span class="st">"Win_Loss_Ratio"</span>].<span class="bu">min</span>()</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>mean <span class="op">=</span> g[<span class="st">"Win_Loss_Ratio"</span>].mean()</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>mask <span class="op">=</span> g[<span class="st">'Win_Loss_Ratio'</span>] <span class="op">==</span> <span class="bu">max</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>comp_max <span class="op">=</span> g.loc[mask, :].index[<span class="dv">0</span>]</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>mask <span class="op">=</span> g[<span class="st">'Win_Loss_Ratio'</span>] <span class="op">==</span> <span class="bu">min</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>comp_min <span class="op">=</span> g.loc[mask, :].index[<span class="dv">0</span>]</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Best Ratio: </span><span class="sc">{</span><span class="bu">max</span><span class="sc">:.2f}</span><span class="ss"> (</span><span class="sc">{</span>comp_max<span class="sc">}</span><span class="ss">)"</span>)</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Worst Ratio: </span><span class="sc">{</span><span class="bu">min</span><span class="sc">:.2f}</span><span class="ss"> (</span><span class="sc">{</span>comp_min<span class="sc">}</span><span class="ss">)"</span>)</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Average Ratio: </span><span class="sc">{</span>mean<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Best Ratio: 1.16 (No Initiator)
+Worst Ratio: 0.81 (No Sentinel)
+Average Ratio: 0.99</code></pre>
+</div>
+</div>
+</section>
+<section id="win-rates-when-teams-use-raze" class="level3">
+<h3 class="anchored" data-anchor-id="win-rates-when-teams-use-raze">Win Rates When Teams Use Raze</h3>
+<div id="3460f97a" class="cell" data-execution_count="15">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>mask <span class="op">=</span> data[<span class="st">'agents'</span>].<span class="bu">str</span>.contains(<span class="st">'Raze'</span>)</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>raze_data <span class="op">=</span> data.loc[mask, :]</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>g<span class="op">=</span> raze_data.groupby(<span class="st">'composition_type'</span>).agg(</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>    Total_Wins <span class="op">=</span> (<span class="st">'rounds_won'</span>, <span class="st">'sum'</span>), </span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>    Total_Losses <span class="op">=</span> (<span class="st">'rounds_lost'</span>, <span class="st">'sum'</span>)</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>).assign(</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>        Win_Loss_Ratio <span class="op">=</span> <span class="kw">lambda</span> x: x[<span class="st">'Total_Wins'</span>] <span class="op">/</span> x[<span class="st">'Total_Losses'</span>]</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>    ).sort_values(<span class="st">'Win_Loss_Ratio'</span>, ascending <span class="op">=</span> <span class="va">False</span>)</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>g</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="1250">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Total_Wins</th>
+<th data-quarto-table-cell-role="th">Total_Losses</th>
+<th data-quarto-table-cell-role="th">Win_Loss_Ratio</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">composition_type</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">No Initiator</th>
+<td>239</td>
+<td>196</td>
+<td>1.219388</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Double Controller</th>
+<td>4373</td>
+<td>4105</td>
+<td>1.065286</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Double Initiator</th>
+<td>2591</td>
+<td>2629</td>
+<td>0.985546</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Double Sentinel</th>
+<td>478</td>
+<td>493</td>
+<td>0.969574</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Double Duelist</th>
+<td>1036</td>
+<td>1115</td>
+<td>0.929148</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">No Sentinel</th>
+<td>279</td>
+<td>386</td>
+<td>0.722798</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="57c7d6b7" class="cell" data-execution_count="16">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="bu">max</span> <span class="op">=</span> g[<span class="st">"Win_Loss_Ratio"</span>].<span class="bu">max</span>()</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="bu">min</span> <span class="op">=</span> g[<span class="st">"Win_Loss_Ratio"</span>].<span class="bu">min</span>()</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>mean <span class="op">=</span> g[<span class="st">"Win_Loss_Ratio"</span>].mean()</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>mask <span class="op">=</span> g[<span class="st">'Win_Loss_Ratio'</span>] <span class="op">==</span> <span class="bu">max</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>comp_max <span class="op">=</span> g.loc[mask, :].index[<span class="dv">0</span>]</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>mask <span class="op">=</span> g[<span class="st">'Win_Loss_Ratio'</span>] <span class="op">==</span> <span class="bu">min</span></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>comp_min <span class="op">=</span> g.loc[mask, :].index[<span class="dv">0</span>]</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Best Ratio: </span><span class="sc">{</span><span class="bu">max</span><span class="sc">:.2f}</span><span class="ss"> (</span><span class="sc">{</span>comp_max<span class="sc">}</span><span class="ss">)"</span>)</span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Worst Ratio: </span><span class="sc">{</span><span class="bu">min</span><span class="sc">:.2f}</span><span class="ss"> (</span><span class="sc">{</span>comp_min<span class="sc">}</span><span class="ss">)"</span>)</span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Average Ratio: </span><span class="sc">{</span>mean<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Best Ratio: 1.22 (No Initiator)
+Worst Ratio: 0.72 (No Sentinel)
+Average Ratio: 0.98</code></pre>
+</div>
+</div>
+</section>
+<section id="win-rates-when-teams-use-killjoy" class="level3">
+<h3 class="anchored" data-anchor-id="win-rates-when-teams-use-killjoy">Win Rates When Teams Use Killjoy</h3>
+<div id="ab5b4109" class="cell" data-execution_count="17">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>mask <span class="op">=</span> data[<span class="st">'agents'</span>].<span class="bu">str</span>.contains(<span class="st">'Killjoy'</span>)</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>kill_data <span class="op">=</span> data.loc[mask, :]</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> kill_data.groupby(<span class="st">'composition_type'</span>).agg(</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>    Total_Wins <span class="op">=</span> (<span class="st">'rounds_won'</span>, <span class="st">'sum'</span>), </span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>    Total_Losses <span class="op">=</span> (<span class="st">'rounds_lost'</span>, <span class="st">'sum'</span>)</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>).assign(</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>        Win_Loss_Ratio <span class="op">=</span> <span class="kw">lambda</span> x: x[<span class="st">'Total_Wins'</span>] <span class="op">/</span> x[<span class="st">'Total_Losses'</span>]</span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>    ).sort_values(<span class="st">'Win_Loss_Ratio'</span>, ascending <span class="op">=</span> <span class="va">False</span>)</span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>g</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="1252">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Total_Wins</th>
+<th data-quarto-table-cell-role="th">Total_Losses</th>
+<th data-quarto-table-cell-role="th">Win_Loss_Ratio</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">composition_type</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Double Controller</th>
+<td>2472</td>
+<td>2352</td>
+<td>1.051020</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Double Sentinel</th>
+<td>950</td>
+<td>931</td>
+<td>1.020408</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Double Initiator</th>
+<td>3657</td>
+<td>3611</td>
+<td>1.012739</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Double Duelist</th>
+<td>771</td>
+<td>776</td>
+<td>0.993557</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">No Initiator</th>
+<td>86</td>
+<td>100</td>
+<td>0.860000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">No Duelist</th>
+<td>25</td>
+<td>40</td>
+<td>0.625000</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="2452cc61" class="cell" data-execution_count="18">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="bu">max</span> <span class="op">=</span> g[<span class="st">"Win_Loss_Ratio"</span>].<span class="bu">max</span>()</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="bu">min</span> <span class="op">=</span> g[<span class="st">"Win_Loss_Ratio"</span>].<span class="bu">min</span>()</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>mean <span class="op">=</span> g[<span class="st">"Win_Loss_Ratio"</span>].mean()</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>mask <span class="op">=</span> g[<span class="st">'Win_Loss_Ratio'</span>] <span class="op">==</span> <span class="bu">max</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>comp_max <span class="op">=</span> g.loc[mask, :].index[<span class="dv">0</span>]</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>mask <span class="op">=</span> g[<span class="st">'Win_Loss_Ratio'</span>] <span class="op">==</span> <span class="bu">min</span></span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>comp_min <span class="op">=</span> g.loc[mask, :].index[<span class="dv">0</span>]</span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Best Ratio: </span><span class="sc">{</span><span class="bu">max</span><span class="sc">:.2f}</span><span class="ss"> (</span><span class="sc">{</span>comp_max<span class="sc">}</span><span class="ss">)"</span>)</span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Worst Ratio: </span><span class="sc">{</span><span class="bu">min</span><span class="sc">:.2f}</span><span class="ss"> (</span><span class="sc">{</span>comp_min<span class="sc">}</span><span class="ss">)"</span>)</span>
+<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Average Ratio: </span><span class="sc">{</span>mean<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Best Ratio: 1.05 (Double Controller)
+Worst Ratio: 0.62 (No Duelist)
+Average Ratio: 0.93</code></pre>
+</div>
+</div>
+</section>
+</section>
 </section>
 <section id="answers-and-next-steps" class="level1">
 <h1>Answers and Next Steps</h1>
+<p>From this initial analysis it seems that the <strong>No Initiator</strong> composition is the best. in the overall evaluation it gets the best win:loss ratio (1.173), and for 3 of the 6 most popular agents, the best win-loss ratio comes from No Initiator.</p>
+<p>I think it’s safe to assume that the worst composition is No Duelist which has the worst win-loss ratio overall (0.858), and is the lowest win-loss ratio in 3 of the 6 most popular agents.</p>
+<p>Something worth noting is that No Initator is not popular as a composition type, having the least number of wins overall, but still the best ratio. Based on this data it seems the second best composition is Double Controller, being either first or second best for each individual agent, and second best overall, and it has the most wins overall. This might be because Double Controller is just more popular, but popular does not mean it is the best.</p>
+<section id="next-steps" class="level2">
+<h2 class="anchored" data-anchor-id="next-steps">Next Steps</h2>
+<p>The next steps for this analysis would be a more rigorous breakdown. A problem with this analysis is that there can be overlap between filtered agents, because there are 5 agents on each team. Also, each agent creates the composition, so agent and composition are directly correlated. It would be good to group agents by their role, and then doing a similiar analysis holding role constant.</p>
+<p>There are plenty of other variables to explore, like map type, offense vs.&nbsp;defense, and many others. All of which could have an impact on game outcome, and it all of them could lead to an exciting analysis.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

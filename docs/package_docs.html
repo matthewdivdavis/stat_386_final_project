@@ -80,7 +80,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-445b8638c3d06994fee0907d791121c4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -200,7 +200,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 class="anchored" data-anchor-id="initialization">Initialization</h3>
 <p>Agent(<em>agent_name</em>: str)</p>
 <p>Creates an object with all international match data filtered to the chosen agent. <em>agent_name</em> must be spelled correctly, but is case insensitive.</p>
-<div id="94139fba" class="cell" data-execution_count="1">
+<div id="a1ddf33b" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> stat_386_final_project <span class="im">import</span> Agent</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>jett_agent <span class="op">=</span> Agent(<span class="st">"jett"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -211,7 +211,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="agent.stats" class="level4">
 <h4 class="anchored" data-anchor-id="agent.stats">Agent.stats</h4>
 <p>Agent.stats returns a helper class that houses named stats based on the filter. Attributes: - stats.picks (# of appearances) - stats.avgKills (avg. kills per game) - stats.avgDeaths (avg. deaths per game) - stats.totalKills (total kills across all games) - stats.totalDeaths (total deaths across all games) - stats.KD (average kills per death) - stats.wins (total number of game wins) - stats.winrate (wins divided by picks)</p>
-<div id="65cbd3cb" class="cell" data-execution_count="2">
+<div id="c855fe68" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>jett_agent.stats.winrate</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="2">
 <pre><code>np.float64(0.4847250509164969)</code></pre>
@@ -228,7 +228,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="getagentdata---pd.dataframe" class="level4">
 <h4 class="anchored" data-anchor-id="getagentdata---pd.dataframe">getAgentData() -&gt; pd.DataFrame</h4>
 <p>Returns a DataFrame where each row is a performance in a game from a player using the agent.</p>
-<div id="1aa2a0dc" class="cell" data-execution_count="3">
+<div id="f51fbea1" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>jett_df <span class="op">=</span> jett_agent.getAgentData()</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>jett_df.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
@@ -385,7 +385,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="getstatsbyevent---pd.dataframe" class="level4">
 <h4 class="anchored" data-anchor-id="getstatsbyevent---pd.dataframe">getStatsByEvent() -&gt; pd.DataFrame</h4>
 <p>Returns a DataFrame where the agent’s stats are grouped by each international event, one row per event, in chronological order.</p>
-<div id="ad0adc25" class="cell" data-execution_count="4">
+<div id="b09e16b7" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>jett_agent.getStatsByEvent().head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="4">
 <div>
@@ -520,18 +520,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 <p>e.x. “Double Sentinel”; “No Duelist”</p>
-<div id="37873699" class="cell" data-execution_count="5">
+<div id="20c08693" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> stat_386_final_project <span class="im">import</span> Composition</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>double_ini <span class="op">=</span> Composition(<span class="st">"Double Initiator"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>If the <em>agent</em> field is supplied, it may either be an agent’s name as a string or an Agent object. This will filter the data to the requested archetype with the requested agent present.</p>
-<div id="d697207e" class="cell" data-execution_count="6">
+<div id="c2355f21" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>double_ini_with_jett <span class="op">=</span> Composition(<span class="st">"Double Initiator"</span>, jett_agent)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>no_duelist_with_viper <span class="op">=</span> Composition(<span class="st">"No Duelist"</span>, <span class="st">"viper"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The <em>exclude_mirror</em> parameter filters the data to only include matches where the enemy team’s archetype is different from requested archetype. This only applies to the archetype, and does not filter for specific agents.</p>
-<div id="3a12c897" class="cell" data-execution_count="7">
+<div id="a273129a" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>double_ini_nm <span class="op">=</span> Composition(<span class="st">"Double Initiator"</span>, <span class="va">None</span>, <span class="va">True</span>)</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"""</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="ss">Double Initiator Stats: Mirror Matches Included vs. Excluded</span></span>
@@ -553,7 +553,7 @@ Winrate: 0.49385245901639346 vs. 0.48598130841121495
 <section id="composition.picks-composition.wins-composition.winrate" class="level4">
 <h4 class="anchored" data-anchor-id="composition.picks-composition.wins-composition.winrate">Composition.picks, Composition.wins, Composition.winrate</h4>
 <p>Returns the number of appearances, wins, and winrate of the Composition</p>
-<div id="a24ad9f5" class="cell" data-execution_count="8">
+<div id="816d4517" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>no_duelist_with_viper.picks</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="8">
 <pre><code>0</code></pre>
@@ -566,17 +566,17 @@ Winrate: 0.49385245901639346 vs. 0.48598130841121495
 <section id="gettype---str" class="level4">
 <h4 class="anchored" data-anchor-id="gettype---str">getType() -&gt; str</h4>
 <p>Returns the string describing the Composition type of the object, with the selected agent added if present</p>
-<div id="34e27d9a" class="cell" data-execution_count="9">
+<div id="c604c073" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>double_ini_with_jett.getType()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="9">
-<pre><code>'Double Initiator with &lt;stat_386_final_project.agent.Agent object at 0x000001CA8D745160&gt;'</code></pre>
+<pre><code>'Double Initiator with &lt;stat_386_final_project.agent.Agent object at 0x11857ff50&gt;'</code></pre>
 </div>
 </div>
 </section>
 <section id="getcompdata---pd.dataframe" class="level4">
 <h4 class="anchored" data-anchor-id="getcompdata---pd.dataframe">getCompData() -&gt; pd.DataFrame</h4>
 <p>Returns a DataFrame where one row is one team performance per game, filtered to the first or “friendly” team using the composition type.</p>
-<div id="47231d77" class="cell" data-execution_count="10">
+<div id="72c0738f" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>double_ini.getCompData().head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="10">
 <div>
@@ -716,7 +716,7 @@ Winrate: 0.49385245901639346 vs. 0.48598130841121495
 <section id="getstatsbyevent---pd.dataframe-1" class="level4">
 <h4 class="anchored" data-anchor-id="getstatsbyevent---pd.dataframe-1">getStatsByEvent() -&gt; pd.DataFrame</h4>
 <p>Returns a DataFrame where Composition stats are grouped by international event, one row per event.</p>
-<div id="78635b9c" class="cell" data-execution_count="11">
+<div id="7ba09909" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>double_ini_with_jett.getStatsByEvent().head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="11">
 <div>

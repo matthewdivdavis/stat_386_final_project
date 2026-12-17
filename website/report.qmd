@@ -40,9 +40,89 @@ In order to obtain the data, we first retrieved a list of all events from the AP
 
 On Riot's patch notes site, we found the formatting to be unfortunately inconsistent. To solve this problem, we decided to work with Claude code to develop a scraper, given our scope, for the pages. Below is the prompt used:
 
-```{claude}
-[Matthew put prompt here]
-```
+
+**Prompt**
+
+> Here's the HTML I'm dealing with and my code. Can you build a webscraper to help get patch notes on agents?
+>
+> ```
+> agents_updates = soup.find("h2", string = "AGENTS UPDATES")
+> for name in agents_updates.find_next('ul'):
+>     print(name)
+> ```
+> 
+> When I run this, I get this: 
+> 
+> ```
+> <li>Cypher<ul><li>Spycam<ul><li>Cooldown after being destroyed decreased from 60s &gt;&gt;&gt; 45s.</li><li>Reclaim cooldown increased from 15s &gt;&gt;&gt; 20s, in line with other Sentinels</li></ul></li></ul></li>
+> <li>Killjoy<ul><li>Turret<ul><li>Cooldown after being destroyed decreased from 60s &gt;&gt;&gt; 45s.</li></ul></li></ul></li>
+> <li>Vyse<ul><li>Arc Rose<ul><li>Cooldown after being destroyed decreased from 60s &gt;&gt;&gt; 45s</li></ul></li></ul></li>
+> ```
+> 
+> How can I use this?
+
+**AI Response**
+
+> Perfect! This shows us your actual HTML structure. You have three levels of nested \<li> elements:
+> 
+> 1. Agent: Cypher, Killjoy, Vyse
+> 2. Item: Spycam, Turret, Arc Rose
+> 3. Description: The actual patch notes
+> 
+> You can extract these using nested loops.
+> 
+> **1. Extract into a list of dictionaries**
+> 
+> ```
+> agents_updates = soup.find("h2", string="AGENTS UPDATES")
+> data = [] 
+# Find the first UL after the heading
+> main_ul = agents_updates.find_next('ul')
+> # Level 1: Agents
+> for agent in main_ul.find_all('li', recursive=False):
+>     agent_name = agent.find(string=True, recursive=False).strip()
+>     # Level 2: Agent abilities/items
+>     for item in agent.find('ul', recursive=False).find_all('li', recursive=False):
+>         item_name = item.find(string=True, recursive=False).strip()
+>         # Level 3: Descriptions
+>         for description in item.find('ul', recursive=False).find_all('li', recursive=False):
+>             data.append({
+>                 'agent': agent_name,
+>                 'item': item_name,
+>                 'description': description.get_text(strip=True)
+>             })
+> ```
+> 
+> **2. Convert to a DataFrame**
+> 
+> ```
+> import pandas as pd
+> df = pd.DataFrame(data)print(df)
+> ```
+> 
+> Expected output: 
+> 
+> agent | item | description
+> ---|---|---
+> Cypher | Spycam | Cooldown after being destroyed decreased from 60s >>> 45s.
+> Cypher | Spycam | Reclaim cooldown increased from 15s >>> 20s...
+> Killjoy | Turret | Cooldown after being destroyed decreased from 60s >>> 45s.
+> Vyse | Arc Rose | Cooldown after being destroyed decreased from 60s >>> 45s
+> 
+> **3. Why this works**
+> 
+> The important part is recursive=False.
+> 
+> ```
+> agent.find_all('li', recursive=False)
+> ```
+> 
+> This only finds the immediate children of the agent's \<li>, rather than all the nested \<li> elements.
+> 
+> That lets you move down the HTML hierarchy one level at a time while keeping track of which agent and ability each description belongs to.
+> 
+> One suggestion: If you're scraping multiple patch sections (Agents, Maps, Weapons, etc.), you could turn this into a reusable function that accepts an \<h2> heading and returns a DataFrame.
+
 
 ## Dataset Structure and Preparation Decisions
 The API data was formed into two DataFrames. These two DataFrames have the same data at different grains. The first, agent_data, records player performances in games. Each row represent a player's results from one game, played to 13 rounds. The columns are as follows:
@@ -84,4 +164,298 @@ From this, we then worked to derive whether each change was a buff (makes the ch
 
 
 # Data Exploration
+
+## Loading in our data 
+
+Our main dataset consists of every individual match occurence. Some import points in each occurence are: 
+- Event Name (event_name)
+- Map Name (map_name)
+- Date (date)
+- Team Name (team_name)
+- Agents Played (agents)
+- Player Roles (roles)
+- Rounds Won (rounds_won)
+- Rounds Lost (rounds_lost)
+- Agents Played By Opposing Team (enemy_agents)
+- Roles Played By Opposing Team (enemy_roles)
+- Team Composition (composition_type)
+- Opposing Team Composition (enemy_composition_type)
+
+```{python} 
+#| code-fold: true
+import pandas as pd
+from pathlib import Path
+data_folder = Path('..') / Path('data')
+data = pd.read_csv(data_folder / 'composition_data.csv')
+data[['event_name', 'map_name', 'date', 'team_name', 'agents', 'roles', 'rounds_won', 'rounds_lost', 'enemy_agents', 'enemy_roles', 'composition_type', 'enemy_composition_type']].head()
+```
+
+## Initial Exploration
+
+To explore how agent composition impacts win rate, we figured the easiest way to do this was to 
+group all the data by the composition type and explore the number of wins. 
+
+```{python}
+#| code-fold: true
+data.groupby('composition_type').agg(
+    Total_Wins = ('rounds_won', 'sum'), 
+    Total_Losses = ('rounds_lost', 'sum')
+).assign(
+        Win_Loss_Ratio = lambda x: x['Total_Wins'] / x['Total_Losses']
+    ).sort_values('Win_Loss_Ratio', ascending = False)
+```
+
+```{python}
+#| code-fold: true
+import sys
+from pathlib import Path 
+sys.path.insert(0, str(Path.cwd().parent))
+from streamlit_app.cool_plots import box_plot_all_comps
+box_plot_all_comps(data, "")
+```
+
+```{python}
+#| code-fold:  true
+box_plot_all_comps(data, "", "rounds_lost")
+```
+
+From this we can see that No Initiator has the highest ratio of win to losses, but Double Controller
+has the most wins with a positive win to loss ratio. 
+
+It it worth noting that Double Initiator has the most wins overall, but has more losses than wins. 
+The composition with the worst ratio is No Duelist which has a ratio of 357:416 or 0.858:1 (wins:loss). 
+
+The next thing we wanted to do was group by Agent (an agent is the personality or character the player chooses). 
+There are lots of agents, so we decided to group by the most popular agents. But first, we had to find the most 
+popular agents. 
+
+```{python}
+#| code-fold: true
+import ast
+import matplotlib.pyplot as plt
+agents = data['agents'].apply(ast.literal_eval)
+counts = agents.explode().value_counts()
+counts = counts.sort_values(ascending = True)
+plt.barh(counts.index, counts.values)
+plt.show()
+```
+
+```{python}
+#| code-fold: true
+counts = counts.sort_values(ascending = False)
+counts.head(6)
+```
+
+From this we can see the most popular agents are **Omen**, 
+**Viper**, **Sova**, **Jett**, **Raze**, **Killjoy**. We can use agent as a filtering tool 
+and see if teams with these agents perform better or worse (when grouping by composition)
+
+
+### Win Rates When Teams Use Omen
+
+```{python}
+#| code-fold: true
+mask = data['agents'].str.contains('Omen')
+omen_data = data.loc[mask, :]
+g = omen_data.groupby('composition_type').agg(
+    Total_Wins = ('rounds_won', 'sum'), 
+    Total_Losses = ('rounds_lost', 'sum')
+).assign(
+        Win_Loss_Ratio = lambda x: x['Total_Wins'] / x['Total_Losses']
+    ).sort_values('Win_Loss_Ratio', ascending = False)
+g
+```
+
+```{python}
+#| code-fold: true
+max = g["Win_Loss_Ratio"].max()
+min = g["Win_Loss_Ratio"].min()
+mean = g["Win_Loss_Ratio"].mean()
+mask = g['Win_Loss_Ratio'] == max
+comp_max = g.loc[mask, :].index[0]
+mask = g['Win_Loss_Ratio'] == min
+comp_min = g.loc[mask, :].index[0]
+
+print(f"Best Ratio: {max:.2f} ({comp_max})")
+print(f"Worst Ratio: {min:.2f} ({comp_min})")
+print(f"Average Ratio: {mean:.2f}")
+```
+
+### Win Rates When Teams Use Viper
+
+```{python}
+#| code-fold: true
+mask = data['agents'].str.contains('Viper')
+viper_data = data.loc[mask, :]
+g = viper_data.groupby('composition_type').agg(
+    Total_Wins = ('rounds_won', 'sum'), 
+    Total_Losses = ('rounds_lost', 'sum')
+).assign(
+        Win_Loss_Ratio = lambda x: x['Total_Wins'] / x['Total_Losses']
+    ).sort_values('Win_Loss_Ratio', ascending = False)
+g
+```
+
+```{python}
+#| code-fold: true
+max = g["Win_Loss_Ratio"].max()
+min = g["Win_Loss_Ratio"].min()
+mean = g["Win_Loss_Ratio"].mean()
+mask = g['Win_Loss_Ratio'] == max
+comp_max = g.loc[mask, :].index[0]
+mask = g['Win_Loss_Ratio'] == min
+comp_min = g.loc[mask, :].index[0]
+
+print(f"Best Ratio: {max:.2f} ({comp_max})")
+print(f"Worst Ratio: {min:.2f} ({comp_min})")
+print(f"Average Ratio: {mean:.2f}")
+```
+
+### Win Rates When Teams Use Sova
+
+```{python}
+#| code-fold: true
+mask = data['agents'].str.contains('Sova')
+sova_data = data.loc[mask, :]
+g= sova_data.groupby('composition_type').agg(
+    Total_Wins = ('rounds_won', 'sum'), 
+    Total_Losses = ('rounds_lost', 'sum')
+).assign(
+        Win_Loss_Ratio = lambda x: x['Total_Wins'] / x['Total_Losses']
+    ).sort_values('Win_Loss_Ratio', ascending = False)
+g
+```
+
+```{python}
+#| code-fold: true
+max = g["Win_Loss_Ratio"].max()
+min = g["Win_Loss_Ratio"].min()
+mean = g["Win_Loss_Ratio"].mean()
+mask = g['Win_Loss_Ratio'] == max
+comp_max = g.loc[mask, :].index[0]
+mask = g['Win_Loss_Ratio'] == min
+comp_min = g.loc[mask, :].index[0]
+
+print(f"Best Ratio: {max:.2f} ({comp_max})")
+print(f"Worst Ratio: {min:.2f} ({comp_min})")
+print(f"Average Ratio: {mean:.2f}")
+```
+
+### Win Rates When Teams Use Jett
+
+```{python}
+#| code-fold: true
+mask = data['agents'].str.contains('Jett')
+jett_data = data.loc[mask, :]
+g = jett_data.groupby('composition_type').agg(
+    Total_Wins = ('rounds_won', 'sum'), 
+    Total_Losses = ('rounds_lost', 'sum')
+).assign(
+        Win_Loss_Ratio = lambda x: x['Total_Wins'] / x['Total_Losses']
+    ).sort_values('Win_Loss_Ratio', ascending = False)
+g
+```
+
+```{python}
+#| code-fold: true
+max = g["Win_Loss_Ratio"].max()
+min = g["Win_Loss_Ratio"].min()
+mean = g["Win_Loss_Ratio"].mean()
+mask = g['Win_Loss_Ratio'] == max
+comp_max = g.loc[mask, :].index[0]
+mask = g['Win_Loss_Ratio'] == min
+comp_min = g.loc[mask, :].index[0]
+
+print(f"Best Ratio: {max:.2f} ({comp_max})")
+print(f"Worst Ratio: {min:.2f} ({comp_min})")
+print(f"Average Ratio: {mean:.2f}")
+```
+
+### Win Rates When Teams Use Raze
+
+```{python}
+#| code-fold: true
+mask = data['agents'].str.contains('Raze')
+raze_data = data.loc[mask, :]
+g= raze_data.groupby('composition_type').agg(
+    Total_Wins = ('rounds_won', 'sum'), 
+    Total_Losses = ('rounds_lost', 'sum')
+).assign(
+        Win_Loss_Ratio = lambda x: x['Total_Wins'] / x['Total_Losses']
+    ).sort_values('Win_Loss_Ratio', ascending = False)
+g
+```
+
+```{python}
+#| code-fold: true
+max = g["Win_Loss_Ratio"].max()
+min = g["Win_Loss_Ratio"].min()
+mean = g["Win_Loss_Ratio"].mean()
+mask = g['Win_Loss_Ratio'] == max
+comp_max = g.loc[mask, :].index[0]
+mask = g['Win_Loss_Ratio'] == min
+comp_min = g.loc[mask, :].index[0]
+
+print(f"Best Ratio: {max:.2f} ({comp_max})")
+print(f"Worst Ratio: {min:.2f} ({comp_min})")
+print(f"Average Ratio: {mean:.2f}")
+```
+
+### Win Rates When Teams Use Killjoy
+
+```{python}
+#| code-fold: true
+mask = data['agents'].str.contains('Killjoy')
+kill_data = data.loc[mask, :]
+g = kill_data.groupby('composition_type').agg(
+    Total_Wins = ('rounds_won', 'sum'), 
+    Total_Losses = ('rounds_lost', 'sum')
+).assign(
+        Win_Loss_Ratio = lambda x: x['Total_Wins'] / x['Total_Losses']
+    ).sort_values('Win_Loss_Ratio', ascending = False)
+g
+```
+
+```{python}
+#| code-fold: true
+max = g["Win_Loss_Ratio"].max()
+min = g["Win_Loss_Ratio"].min()
+mean = g["Win_Loss_Ratio"].mean()
+mask = g['Win_Loss_Ratio'] == max
+comp_max = g.loc[mask, :].index[0]
+mask = g['Win_Loss_Ratio'] == min
+comp_min = g.loc[mask, :].index[0]
+
+print(f"Best Ratio: {max:.2f} ({comp_max})")
+print(f"Worst Ratio: {min:.2f} ({comp_min})")
+print(f"Average Ratio: {mean:.2f}")
+```
+
 # Answers and Next Steps
+
+From this initial analysis it seems that the **No Initiator** composition is the best. 
+in the overall evaluation it gets the best win:loss ratio (1.173), and for 3 of the 6 most 
+popular agents, the best win-loss ratio comes from No Initiator. 
+
+I think it's safe to assume that the worst composition is No Duelist which has the 
+worst win-loss ratio overall (0.858), and is the lowest win-loss ratio in 3 of the 6 most
+popular agents. 
+
+Something worth noting is that No Initator is not popular as a composition type, 
+having the least number of wins overall, but still the best ratio. Based on this data 
+it seems the second best composition is Double Controller, being either first or second
+best for each individual agent, and second best overall, and it has the most wins overall. 
+This might be because Double Controller is just more popular, but popular does not mean it
+is the best. 
+
+## Next Steps 
+
+The next steps for this analysis would be a more rigorous breakdown. A problem with this 
+analysis is that there can be overlap between filtered agents, because there are 5 agents 
+on each team. Also, each agent creates the composition, so agent and composition are 
+directly correlated. It would be good to group agents by their role, and then doing a similiar 
+analysis holding role constant. 
+
+There are plenty of other variables to explore, like map type, offense vs. defense, and 
+many others. All of which could have an impact on game outcome, and it all of them could
+lead to an exciting analysis. 
