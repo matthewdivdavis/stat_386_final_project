@@ -141,6 +141,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link" href="./package_docs.html"> 
 <span class="menu-text">Package Documentation</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://matthewdivdavis-stat-386-final-project-streamlit-appapp-g0wsfq.streamlit.app/" target="_blank"> 
+<span class="menu-text">StreamlitApp</span></a>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -338,7 +342,7 @@ df = pd.DataFrame(data)print(df)</code></pre>
 <section id="loading-in-our-data" class="level2">
 <h2 class="anchored" data-anchor-id="loading-in-our-data">Loading in our data</h2>
 <p>Our main dataset consists of every individual match occurence. Some import points in each occurence are: - Event Name (event_name) - Map Name (map_name) - Date (date) - Team Name (team_name) - Agents Played (agents) - Player Roles (roles) - Rounds Won (rounds_won) - Rounds Lost (rounds_lost) - Agents Played By Opposing Team (enemy_agents) - Roles Played By Opposing Team (enemy_roles) - Team Composition (composition_type) - Opposing Team Composition (enemy_composition_type)</p>
-<div id="61fbe36b" class="cell" data-execution_count="1">
+<div id="49b60754" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -347,7 +351,7 @@ df = pd.DataFrame(data)print(df)</code></pre>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> pd.read_csv(data_folder <span class="op">/</span> <span class="st">'composition_data.csv'</span>)</span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>data[[<span class="st">'event_name'</span>, <span class="st">'map_name'</span>, <span class="st">'date'</span>, <span class="st">'team_name'</span>, <span class="st">'agents'</span>, <span class="st">'roles'</span>, <span class="st">'rounds_won'</span>, <span class="st">'rounds_lost'</span>, <span class="st">'enemy_agents'</span>, <span class="st">'enemy_roles'</span>, <span class="st">'composition_type'</span>, <span class="st">'enemy_composition_type'</span>]].head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="1254">
+<div class="cell-output cell-output-display" data-execution_count="40">
 <div>
 
 
@@ -455,7 +459,7 @@ df = pd.DataFrame(data)print(df)</code></pre>
 <section id="initial-exploration" class="level2">
 <h2 class="anchored" data-anchor-id="initial-exploration">Initial Exploration</h2>
 <p>To explore how agent composition impacts win rate, we figured the easiest way to do this was to group all the data by the composition type and explore the number of wins.</p>
-<div id="623b6623" class="cell" data-execution_count="2">
+<div id="d248e80e" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>data.groupby(<span class="st">'composition_type'</span>).agg(</span>
@@ -465,7 +469,7 @@ df = pd.DataFrame(data)print(df)</code></pre>
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>        Win_Loss_Ratio <span class="op">=</span> <span class="kw">lambda</span> x: x[<span class="st">'Total_Wins'</span>] <span class="op">/</span> x[<span class="st">'Total_Losses'</span>]</span>
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    ).sort_values(<span class="st">'Win_Loss_Ratio'</span>, ascending <span class="op">=</span> <span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="1255">
+<div class="cell-output cell-output-display" data-execution_count="41">
 <div>
 
 
@@ -533,16 +537,16 @@ df = pd.DataFrame(data)print(df)</code></pre>
 </div>
 </div>
 </div>
-<div id="b83be211" class="cell" data-execution_count="3">
+<div id="8aee6641" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path </span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>sys.path.insert(<span class="dv">0</span>, <span class="bu">str</span>(Path.cwd().parent))</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> streamlit_app.cool_plots <span class="im">import</span> box_plot_all_comps</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> stat_386_final_project.cool_plots <span class="im">import</span> box_plot_all_comps</span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>box_plot_all_comps(data, <span class="st">""</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="1256">
+<div class="cell-output cell-output-display" data-execution_count="42">
 <div>
 <figure class="figure">
 <p><img src="report_files/figure-html/cell-4-output-1.png" width="765" height="422" class="figure-img"></p>
@@ -550,12 +554,12 @@ df = pd.DataFrame(data)print(df)</code></pre>
 </div>
 </div>
 </div>
-<div id="36bf8176" class="cell" data-execution_count="4">
+<div id="4adbf812" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>box_plot_all_comps(data, <span class="st">""</span>, <span class="st">"rounds_lost"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="1257">
+<div class="cell-output cell-output-display" data-execution_count="43">
 <div>
 <figure class="figure">
 <p><img src="report_files/figure-html/cell-5-output-1.png" width="765" height="422" class="figure-img"></p>
@@ -566,7 +570,7 @@ df = pd.DataFrame(data)print(df)</code></pre>
 <p>From this we can see that No Initiator has the highest ratio of win to losses, but Double Controller has the most wins with a positive win to loss ratio.</p>
 <p>It it worth noting that Double Initiator has the most wins overall, but has more losses than wins. The composition with the worst ratio is No Duelist which has a ratio of 357:416 or 0.858:1 (wins:loss).</p>
 <p>The next thing we wanted to do was group by Agent (an agent is the personality or character the player chooses). There are lots of agents, so we decided to group by the most popular agents. But first, we had to find the most popular agents.</p>
-<div id="821ae689" class="cell" data-execution_count="5">
+<div id="f3e46aa1" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> ast</span>
@@ -585,13 +589,13 @@ df = pd.DataFrame(data)print(df)</code></pre>
 </div>
 </div>
 </div>
-<div id="9cd8fa51" class="cell" data-execution_count="6">
+<div id="b90ba99d" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>counts <span class="op">=</span> counts.sort_values(ascending <span class="op">=</span> <span class="va">False</span>)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>counts.head(<span class="dv">6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="1259">
+<div class="cell-output cell-output-display" data-execution_count="45">
 <pre><code>agents
 Omen       1183
 Viper      1180
@@ -605,7 +609,7 @@ Name: count, dtype: int64</code></pre>
 <p>From this we can see the most popular agents are <strong>Omen</strong>, <strong>Viper</strong>, <strong>Sova</strong>, <strong>Jett</strong>, <strong>Raze</strong>, <strong>Killjoy</strong>. We can use agent as a filtering tool and see if teams with these agents perform better or worse (when grouping by composition)</p>
 <section id="win-rates-when-teams-use-omen" class="level3">
 <h3 class="anchored" data-anchor-id="win-rates-when-teams-use-omen">Win Rates When Teams Use Omen</h3>
-<div id="d47056de" class="cell" data-execution_count="7">
+<div id="8f54fe69" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>mask <span class="op">=</span> data[<span class="st">'agents'</span>].<span class="bu">str</span>.contains(<span class="st">'Omen'</span>)</span>
@@ -618,7 +622,7 @@ Name: count, dtype: int64</code></pre>
 <span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    ).sort_values(<span class="st">'Win_Loss_Ratio'</span>, ascending <span class="op">=</span> <span class="va">False</span>)</span>
 <span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>g</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="1260">
+<div class="cell-output cell-output-display" data-execution_count="46">
 <div>
 
 
@@ -686,7 +690,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="2d6c375f" class="cell" data-execution_count="8">
+<div id="f589c812" class="cell" data-execution_count="8">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="bu">max</span> <span class="op">=</span> g[<span class="st">"Win_Loss_Ratio"</span>].<span class="bu">max</span>()</span>
@@ -710,7 +714,7 @@ Average Ratio: 1.02</code></pre>
 </section>
 <section id="win-rates-when-teams-use-viper" class="level3">
 <h3 class="anchored" data-anchor-id="win-rates-when-teams-use-viper">Win Rates When Teams Use Viper</h3>
-<div id="2235cce9" class="cell" data-execution_count="9">
+<div id="5e1873a8" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>mask <span class="op">=</span> data[<span class="st">'agents'</span>].<span class="bu">str</span>.contains(<span class="st">'Viper'</span>)</span>
@@ -723,7 +727,7 @@ Average Ratio: 1.02</code></pre>
 <span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    ).sort_values(<span class="st">'Win_Loss_Ratio'</span>, ascending <span class="op">=</span> <span class="va">False</span>)</span>
 <span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>g</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="1262">
+<div class="cell-output cell-output-display" data-execution_count="48">
 <div>
 
 
@@ -773,7 +777,7 @@ Average Ratio: 1.02</code></pre>
 </div>
 </div>
 </div>
-<div id="6570e10b" class="cell" data-execution_count="10">
+<div id="35c39257" class="cell" data-execution_count="10">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="bu">max</span> <span class="op">=</span> g[<span class="st">"Win_Loss_Ratio"</span>].<span class="bu">max</span>()</span>
@@ -797,7 +801,7 @@ Average Ratio: 1.01</code></pre>
 </section>
 <section id="win-rates-when-teams-use-sova" class="level3">
 <h3 class="anchored" data-anchor-id="win-rates-when-teams-use-sova">Win Rates When Teams Use Sova</h3>
-<div id="f1f677ef" class="cell" data-execution_count="11">
+<div id="6d300ea9" class="cell" data-execution_count="11">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>mask <span class="op">=</span> data[<span class="st">'agents'</span>].<span class="bu">str</span>.contains(<span class="st">'Sova'</span>)</span>
@@ -810,7 +814,7 @@ Average Ratio: 1.01</code></pre>
 <span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>    ).sort_values(<span class="st">'Win_Loss_Ratio'</span>, ascending <span class="op">=</span> <span class="va">False</span>)</span>
 <span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>g</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="1264">
+<div class="cell-output cell-output-display" data-execution_count="50">
 <div>
 
 
@@ -872,7 +876,7 @@ Average Ratio: 1.01</code></pre>
 </div>
 </div>
 </div>
-<div id="e47e3b38" class="cell" data-execution_count="12">
+<div id="58ff11d7" class="cell" data-execution_count="12">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="bu">max</span> <span class="op">=</span> g[<span class="st">"Win_Loss_Ratio"</span>].<span class="bu">max</span>()</span>
@@ -896,7 +900,7 @@ Average Ratio: 0.99</code></pre>
 </section>
 <section id="win-rates-when-teams-use-jett" class="level3">
 <h3 class="anchored" data-anchor-id="win-rates-when-teams-use-jett">Win Rates When Teams Use Jett</h3>
-<div id="3d0fc9b1" class="cell" data-execution_count="13">
+<div id="35c9116c" class="cell" data-execution_count="13">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>mask <span class="op">=</span> data[<span class="st">'agents'</span>].<span class="bu">str</span>.contains(<span class="st">'Jett'</span>)</span>
@@ -909,7 +913,7 @@ Average Ratio: 0.99</code></pre>
 <span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>    ).sort_values(<span class="st">'Win_Loss_Ratio'</span>, ascending <span class="op">=</span> <span class="va">False</span>)</span>
 <span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>g</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="1266">
+<div class="cell-output cell-output-display" data-execution_count="52">
 <div>
 
 
@@ -971,7 +975,7 @@ Average Ratio: 0.99</code></pre>
 </div>
 </div>
 </div>
-<div id="bcd58aa7" class="cell" data-execution_count="14">
+<div id="14705bb7" class="cell" data-execution_count="14">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="bu">max</span> <span class="op">=</span> g[<span class="st">"Win_Loss_Ratio"</span>].<span class="bu">max</span>()</span>
@@ -995,7 +999,7 @@ Average Ratio: 0.99</code></pre>
 </section>
 <section id="win-rates-when-teams-use-raze" class="level3">
 <h3 class="anchored" data-anchor-id="win-rates-when-teams-use-raze">Win Rates When Teams Use Raze</h3>
-<div id="30c3c3f7" class="cell" data-execution_count="15">
+<div id="d8318f4d" class="cell" data-execution_count="15">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>mask <span class="op">=</span> data[<span class="st">'agents'</span>].<span class="bu">str</span>.contains(<span class="st">'Raze'</span>)</span>
@@ -1008,7 +1012,7 @@ Average Ratio: 0.99</code></pre>
 <span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>    ).sort_values(<span class="st">'Win_Loss_Ratio'</span>, ascending <span class="op">=</span> <span class="va">False</span>)</span>
 <span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>g</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="1268">
+<div class="cell-output cell-output-display" data-execution_count="54">
 <div>
 
 
@@ -1070,7 +1074,7 @@ Average Ratio: 0.99</code></pre>
 </div>
 </div>
 </div>
-<div id="bf4dd68f" class="cell" data-execution_count="16">
+<div id="d296962e" class="cell" data-execution_count="16">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="bu">max</span> <span class="op">=</span> g[<span class="st">"Win_Loss_Ratio"</span>].<span class="bu">max</span>()</span>
@@ -1094,7 +1098,7 @@ Average Ratio: 0.98</code></pre>
 </section>
 <section id="win-rates-when-teams-use-killjoy" class="level3">
 <h3 class="anchored" data-anchor-id="win-rates-when-teams-use-killjoy">Win Rates When Teams Use Killjoy</h3>
-<div id="ff969880" class="cell" data-execution_count="17">
+<div id="5e946268" class="cell" data-execution_count="17">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>mask <span class="op">=</span> data[<span class="st">'agents'</span>].<span class="bu">str</span>.contains(<span class="st">'Killjoy'</span>)</span>
@@ -1107,7 +1111,7 @@ Average Ratio: 0.98</code></pre>
 <span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>    ).sort_values(<span class="st">'Win_Loss_Ratio'</span>, ascending <span class="op">=</span> <span class="va">False</span>)</span>
 <span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>g</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="1270">
+<div class="cell-output cell-output-display" data-execution_count="56">
 <div>
 
 
@@ -1169,7 +1173,7 @@ Average Ratio: 0.98</code></pre>
 </div>
 </div>
 </div>
-<div id="708d5935" class="cell" data-execution_count="18">
+<div id="6136a119" class="cell" data-execution_count="18">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="bu">max</span> <span class="op">=</span> g[<span class="st">"Win_Loss_Ratio"</span>].<span class="bu">max</span>()</span>

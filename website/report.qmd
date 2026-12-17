@@ -210,7 +210,7 @@ data.groupby('composition_type').agg(
 import sys
 from pathlib import Path 
 sys.path.insert(0, str(Path.cwd().parent))
-from streamlit_app.cool_plots import box_plot_all_comps
+from stat_386_final_project.cool_plots import box_plot_all_comps
 box_plot_all_comps(data, "")
 ```
 

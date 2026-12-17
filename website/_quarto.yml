@@ -10,6 +10,9 @@ website:
         text: Technical Report
       - href: package_docs.qmd
         text: Package Documentation
+      - href: https://matthewdivdavis-stat-386-final-project-streamlit-appapp-g0wsfq.streamlit.app/
+        text: StreamlitApp
+        target: _blank
 
 format:
   html:
