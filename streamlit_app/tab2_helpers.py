@@ -76,6 +76,42 @@ def select_composition(data_year: pd.DataFrame, label: str):
     composition = st.selectbox(label, options = comp_list)
     return composition
 
+def group_by_all(data: pd.DataFrame, other = None):
+    if other: 
+        g = data.groupby(['composition_type', other])
+    else: 
+        g = data.groupby('composition_type')
+    grouped = g.agg(
+        total_wins = ('is_win', 'sum'), 
+        series_won = ('won_series', 'sum'), 
+        total_rounds_won = ('rounds_won', 'sum'), 
+        total_rounds_lost = ('rounds_lost', 'sum'),
+    ).assign(
+        win_loss_ratio=lambda x: x['total_rounds_won'] / x['total_rounds_lost']
+    )
+    return grouped
+
+def group_by_comp(role_comp: list|str, data: pd.DataFrame, other: str|list = ""): 
+    mask = data['composition_type'] == role_comp
+    data = data.loc[mask, :]
+    if data.empty: 
+        st.warning("There are no results. Please Change you filters.")
+        return
+    if other != "":
+        g = data.groupby(['composition_type', other])
+    else: 
+        g = data.groupby('composition_type')
+
+    grouped = g.agg(
+        total_wins = ('is_win', 'sum'), 
+        series_won = ('won_series', 'sum'), 
+        total_rounds_won = ('rounds_won', 'sum'), 
+        total_rounds_lost = ('rounds_lost', 'sum')
+    ).assign(
+        win_loss_ratio = lambda x: x['total_rounds_won'] / x['total_rounds_lost']
+    )
+    return grouped
+
 def select_agents(agent_data: pd.DataFrame, year ,label, k): 
     if year != 'All': 
         try: 

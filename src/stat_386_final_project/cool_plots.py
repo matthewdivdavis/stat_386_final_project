@@ -19,7 +19,7 @@ def box_plot_comp(df: pd.DataFrame, other_g, comp_type):
     mask = df['composition_type'] == comp_type
     df = df.loc[mask, :]
     if other_g != "":
-        fig, ax = plt.subplots(figsize = (4, 1+.25*df[other_g].nunique()))
+        fig, ax = plt.subplots(figsize = (8, 1+.25*df[other_g].nunique()))
         sns.boxplot(
             data = df, 
             x = "rounds_won", 
@@ -41,7 +41,7 @@ def box_plot_comp(df: pd.DataFrame, other_g, comp_type):
             ax = ax
         )
 
-    if df[other_g].nunique() > 1 or other_g == 'year': 
+    if other_g!= "" and (df[other_g].nunique() > 1 or other_g == 'year'): 
         ax.legend(title=other_g, bbox_to_anchor=(1.02, 1), loc="upper left")
 
     ax.set_xlabel("Value")
