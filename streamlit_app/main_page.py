@@ -1,5 +1,5 @@
 import streamlit as st 
-from tab2_helpers import filter_tab_2, filter_year, filter_events, filter_agents, group_by_comp, group_by_all
+from stat_386_final_project.filter_groupby import filter_tab_2, filter_year, filter_events, filter_agents, group_by_comp, group_by_all
 from stat_386_final_project.cool_plots import box_plots
 import pandas as pd
 
